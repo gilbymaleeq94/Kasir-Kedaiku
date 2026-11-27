@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KedaiKu – Beranda / Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="beranda.html"><img src="assets/logo.png" alt="" width="36" height="36"><span>KedaiKu</span></a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="beranda.html" aria-current="page">Menu</a>
+      <a href="reservasi.html">Reservasi</a>
+      <a href="pesanan-berhasil.html">Pesanan</a>
+      <a href="keranjang.html">Keranjang</a>
+    </nav>
+    <div class="header__right">
+      <label class="search"><img src="assets/icon-search.svg" alt=""><input type="search" placeholder="Cari kopi, pastry, toast..." aria-label="Cari menu"></label>
+      <button class="icon-btn" aria-label="Notifikasi"><img src="assets/icon-bell.svg" alt=""></button>
+      
+      <div class="auth" id="header-auth"><a href="register.html">Daftar</a><span>|</span><a href="login.html">Masuk</a></div>
+
+      <div class="profil" id="header-profile" style="display: none;">
+        <img src="assets/profile.jpg" alt="Gilby" class="avatar" id="header-avatar">
+        <span class="user-name" id="header-username">Gilby</span>
+        <div class="menu-profil" id="header-menu">
+          <div class="menu-info">
+            <strong id="menu-user-name">Gilby</strong>
+            <small>Member KedaiKu</small>
+          </div>
+          <a href="profile.html" class="menu-item"><strong>Akun Saya</strong> &rarr;</a>
+          <a href="admin.html" class="menu-item">Dasbor Admin &rarr;</a>
+          <button type="button" class="menu-item logout" id="btn-logout">Keluar (Logout)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap main">
+  <section class="promo">
+    <div class="promo__text">
+      <h2>Diskon 30% Pengguna Baru</h2>
+      <p>Awali rutinitas hari ini dengan cita rasa kopi artisanal dan pastry hangat dari KedaiKu. Gunakan kode kupon untuk potongan langsung.</p>
+      <div class="promo__actions">
+        <div class="code"><span>KODE:</span><strong>KEDAIHEMAT</strong></div>
+        <button class="btn btn--sm"><img src="assets/icon-ticket.svg" alt="">Klaim Kupon</button>
+      </div>
+    </div>
+    <img class="promo__img" src="assets/hero.png" alt="Es kopi susu aren di atas meja kayu">
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Kategori menu">
+    <button class="tab is-on" role="tab" aria-selected="true">Semua</button>
+    <button class="tab" role="tab" aria-selected="false">Espresso Base</button>
+    <button class="tab" role="tab" aria-selected="false">Manual Brew</button>
+    <button class="tab" role="tab" aria-selected="false">Non-Coffee</button>
+    <button class="tab" role="tab" aria-selected="false">Pastry &amp; Toast</button>
+  </div>
+
+  <div class="work">
+    <section class="catalog" aria-labelledby="h-menu">
+      <div class="catalog__head">
+        <div><h3 id="h-menu">Daftar Menu Favorit</h3><p>Pilihan racikan terbaik dari barista KedaiKu</p></div>
+      </div>
+      <ul class="cards">
+        <li class="card" data-id="kopi-susu-aren" data-category="Espresso Base" data-name="Kopi Susu Aren Spesial" data-price="22000" data-img="assets/card-1.png" data-desc="Espresso ganda premium dipadukan dengan susu sapi murni pilihan dan manis khas gula aren organik nusantara yang lembut.">
+          <img class="card__img" src="assets/card-1.png" alt="Kopi Susu Aren Spesial">
+          <div class="card__body"><div class="card__top"><h4>Kopi Susu Aren Spesial</h4></div>
+          <p>Espresso ganda premium dipadukan dengan susu sapi murni pilihan dan manis khas gula aren organik nusantara yang lembut.</p>
+          <div class="card__foot"><strong class="price">Rp 22.000</strong><button class="btn btn--xs btn--light"><img src="assets/icon-plus.svg" alt="">Pilih</button></div></div>
+        </li>
+        <li class="card" data-id="caramel-macchiato" data-category="Espresso Base" data-name="Caramel Macchiato" data-price="28000" data-img="caramel.jpg" data-desc="Krim lembut, sirup karamel bakar dengan sentuhan vanilla madu dan shot espresso bold.">
+          <img class="card__img" src="caramel.jpg" alt="Caramel Macchiato">
+          <div class="card__body"><div class="card__top"><h4>Caramel Macchiato</h4></div>
+          <p>Krim lembut, sirup karamel bakar dengan sentuhan vanilla madu dan shot espresso bold.</p>
+          <div class="card__foot"><strong class="price">Rp 28.000</strong><button class="btn btn--xs btn--light"><img src="assets/icon-plus.svg" alt="">Pilih</button></div></div>
+        </li>
+        <li class="card" data-id="hazelnut-iced-coffee" data-category="Espresso Base" data-name="Hazelnut Iced Coffee" data-price="26000" data-img="assets/hazelnut-iced-coffee.jpg" data-desc="Perpaduan espresso ganda dengan sirup hazelnut premium, susu segar creamy, dan es kristal dingin dengan sensasi nutty yang harum.">
+          <img class="card__img" src="assets/hazelnut-iced-coffee.jpg" alt="Hazelnut Iced Coffee">
+          <div class="card__body"><div class="card__top"><h4>Hazelnut Iced Coffee</h4></div>
+          <p>Perpaduan espresso ganda dengan sirup hazelnut premium, susu segar creamy, dan es kristal dingin dengan sensasi nutty yang harum.</p>
+          <div class="card__foot"><strong class="price">Rp 26.000</strong><button class="btn btn--xs btn--light"><img src="assets/icon-plus.svg" alt="">Pilih</button></div></div>
+        </li>
+        <li class="card" data-id="choco-croissant" data-category="Pastry & Toast" data-name="Choco Croissant" data-price="25000" data-img="assets/card-3.png" data-desc="Pastry renyah berlapis dengan isian dark chocolate couverture premium dan taburan almond panggang renyah.">
+          <img class="card__img" src="assets/card-3.png" alt="Choco Croissant">
+          <div class="card__body"><div class="card__top"><h4>Choco Croissant</h4></div>
+          <p>Pastry renyah berlapis dengan isian dark chocolate couverture premium dan taburan almond panggang renyah.</p>
+          <div class="card__foot"><strong class="price">Rp 25.000</strong><button class="btn btn--xs btn--light"><img src="assets/icon-plus.svg" alt="">Pilih</button></div></div>
+        </li>
+        <li class="card" data-id="matcha-oat-latte" data-category="Non-Coffee" data-name="Matcha Oat Latte" data-price="32000" data-img="assets/card-4.png" data-desc="Matcha murni Uji, susu gandum lembut, diseduh secara seksama dengan buih microfoam halus.">
+          <img class="card__img card__img--round" src="assets/card-4.png" alt="Matcha Oat Latte">
+          <div class="card__body"><div class="card__top"><h4>Matcha Oat Latte</h4></div>
+          <p>Matcha murni Uji, susu gandum lembut, diseduh secara seksama dengan buih microfoam halus.</p>
+          <div class="card__foot"><strong class="price">Rp 32.000</strong><button class="btn btn--xs btn--light"><img src="assets/icon-plus.svg" alt="">Pilih</button></div></div>
+        </li>
+        <li class="card" data-id="toast-beef-truffle" data-category="Pastry & Toast" data-name="Toast Beef Truffle" data-price="35000" data-img="assets/card-5.png" data-desc="Roti panggang mentega tebal dengan sliced beef asap lembut, keju lumer, dan sentuhan minyak truffle asli.">
+          <img class="card__img" src="assets/card-5.png" alt="Toast Beef Truffle">
+          <div class="card__body"><div class="card__top"><h4>Toast Beef Truffle</h4></div>
+          <p>Roti panggang mentega tebal dengan sliced beef asap lembut, keju lumer, dan sentuhan minyak truffle asli.</p>
+          <div class="card__foot"><strong class="price">Rp 35.000</strong><button class="btn btn--xs btn--light"><img src="assets/icon-plus.svg" alt="">Pilih</button></div></div>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap footer__in">
+  <span class="brand brand--sm"><img src="assets/logo.png" alt="" width="36" height="36">KedaiKu Coffee &amp; Eatery</span>
+  <p>Suasana tenang dan kopi kurasi artisanal untuk setiap momen hari Anda. <a href="admin.html" class="btn btn--xs btn--light" style="display:inline-flex;align-items:center;margin-left:8px;vertical-align:middle;text-decoration:none;">Dasbor Admin &rarr;</a></p>
+  <small>© 2026 KedaiKu. Hak cipta dilindungi.</small>
+</div></footer>
+
+<script src="script.js"></script>
+</body>
+</html>

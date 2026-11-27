@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KedaiKu – Reservasi Meja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reservasi.css">
+</head>
+<body class="reservasi-page">
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="beranda.html" title="Kembali ke Beranda">
+      <img src="assets/logo.png" alt="KedaiKu" width="36" height="36">
+      <span>KedaiKu</span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="beranda.html">Menu</a>
+      <a href="reservasi.html" class="active" aria-current="page">Reservasi</a>
+      <a href="pesanan-berhasil.html">Pesanan</a>
+      <a href="keranjang.html">Keranjang</a>
+    </nav>
+    <div class="header__right">
+      <label class="search">
+        <img src="assets/icon-search.svg" alt="">
+        <input type="search" placeholder="Cari kopi, pastry, toast..." aria-label="Cari menu">
+      </label>
+      <button class="icon-btn" aria-label="Notifikasi"><img src="assets/icon-bell.svg" alt=""></button>
+      
+      <div class="auth" id="header-auth">
+        <a href="register.html">Daftar</a><span>|</span><a href="login.html">Masuk</a>
+      </div>
+
+      <div class="profil" id="header-profile" style="display: none;">
+        <img src="assets/profile.jpg" alt="Gilby" class="avatar" id="header-avatar">
+        <span class="user-name" id="header-username">Gilby</span>
+        <div class="menu-profil" id="header-menu">
+          <div class="menu-info">
+            <strong id="menu-user-name">Gilby</strong>
+            <small>Member KedaiKu</small>
+          </div>
+          <a href="profile.html" class="menu-item"><strong>Akun Saya</strong> &rarr;</a>
+          <a href="admin.html" class="menu-item">Dasbor Admin &rarr;</a>
+          <button type="button" class="menu-item logout" id="btn-logout">Keluar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap reservasi-wrap" id="layar-form">
+
+  <div class="reservasi-head">
+    <h1 class="judul">Reservasi Meja</h1>
+    <p class="subjudul">Pilih tanggal, jam, dan meja favorit untuk santai atau kerja di KedaiKu.</p>
+  </div>
+
+  <div class="reservasi-grid">
+
+    <div class="kolom-kiri">
+
+      <section class="box">
+        <div class="box-head">
+          <div class="nomor-langkah">1</div>
+          <div>
+            <h2 class="box-judul">Pilih Tanggal</h2>
+            <p class="box-desc">Tentukan hari kedatangan Anda di outlet KedaiKu.</p>
+          </div>
+        </div>
+
+        <div class="list-tanggal" id="list-tanggal">
+          <button type="button" class="tgl-item is-active" data-date="2026-11-20" data-label="Hari Ini, 20 Nov">
+            <span class="tgl-hari">Hari Ini</span>
+            <strong class="tgl-angka">20</strong>
+            <span class="tgl-bulan">Nov</span>
+          </button>
+          <button type="button" class="tgl-item" data-date="2026-11-21" data-label="Besok, 21 Nov">
+            <span class="tgl-hari">Besok</span>
+            <strong class="tgl-angka">21</strong>
+            <span class="tgl-bulan">Nov</span>
+          </button>
+          <button type="button" class="tgl-item" data-date="2026-11-22" data-label="Sabtu, 22 Nov">
+            <span class="tgl-hari">Sabtu</span>
+            <strong class="tgl-angka">22</strong>
+            <span class="tgl-bulan">Nov</span>
+          </button>
+          <button type="button" class="tgl-item" data-date="2026-11-23" data-label="Minggu, 23 Nov">
+            <span class="tgl-hari">Minggu</span>
+            <strong class="tgl-angka">23</strong>
+            <span class="tgl-bulan">Nov</span>
+          </button>
+          <button type="button" class="tgl-item" data-date="2026-11-24" data-label="Senin, 24 Nov">
+            <span class="tgl-hari">Senin</span>
+            <strong class="tgl-angka">24</strong>
+            <span class="tgl-bulan">Nov</span>
+          </button>
+          <button type="button" class="tgl-item" data-date="2026-11-25" data-label="Selasa, 25 Nov">
+            <span class="tgl-hari">Selasa</span>
+            <strong class="tgl-angka">25</strong>
+            <span class="tgl-bulan">Nov</span>
+          </button>
+        </div>
+
+        <div class="tgl-manual">
+          <label for="input-tgl-lain">Atau pilih tanggal lain:</label>
+          <input type="date" id="input-tgl-lain" min="2026-11-20">
+        </div>
+      </section>
+
+      <section class="box">
+        <div class="box-head">
+          <div class="nomor-langkah">2</div>
+          <div>
+            <h2 class="box-judul">Pilih Slot Waktu</h2>
+            <p class="box-desc">Durasi santai reservasi berlaku selama 90 menit per sesi.</p>
+          </div>
+        </div>
+
+        <div class="grup-waktu">
+          <div class="sesi-blok">
+            <span class="sesi-nama">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+              Sesi Pagi &amp; Siang
+            </span>
+            <div class="list-waktu">
+              <button type="button" class="waktu-item" data-time="09:00 WIB">
+                <span class="jam">09:00</span>
+                <span class="status-waktu">Tersedia</span>
+              </button>
+              <button type="button" class="waktu-item" data-time="10:30 WIB">
+                <span class="jam">10:30</span>
+                <span class="status-waktu">Tersedia</span>
+              </button>
+              <button type="button" class="waktu-item is-disabled" title="Slot ini sudah penuh" disabled>
+                <span class="jam">12:00</span>
+                <span class="status-waktu">Penuh</span>
+              </button>
+              <button type="button" class="waktu-item" data-time="13:30 WIB">
+                <span class="jam">13:30</span>
+                <span class="status-waktu">Tersedia</span>
+              </button>
+              <button type="button" class="waktu-item" data-time="15:00 WIB">
+                <span class="jam">15:00</span>
+                <span class="status-waktu">Tersedia</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sesi-blok">
+            <span class="sesi-nama">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+              Sesi Sore &amp; Malam (Favorit)
+            </span>
+            <div class="list-waktu">
+              <button type="button" class="waktu-item is-active" data-time="16:30 WIB">
+                <span class="jam">16:30</span>
+                <span class="status-waktu">Tersedia</span>
+              </button>
+              <button type="button" class="waktu-item" data-time="18:00 WIB">
+                <span class="jam">18:00</span>
+                <span class="status-waktu">Tersedia</span>
+              </button>
+              <button type="button" class="waktu-item" data-time="19:30 WIB">
+                <span class="jam">19:30</span>
+                <span class="status-waktu">Tersedia</span>
+              </button>
+              <button type="button" class="waktu-item is-disabled" title="Slot ini sudah penuh" disabled>
+                <span class="jam">21:00</span>
+                <span class="status-waktu">Penuh</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="box">
+        <div class="box-head">
+          <div class="nomor-langkah">3</div>
+          <div class="box-head-meja">
+            <div>
+              <h2 class="box-judul">Pilih Meja</h2>
+              <p class="box-desc">Pilih meja sesuai suasana dan jumlah teman ngopi Anda.</p>
+            </div>
+            
+            <div class="legenda-meja">
+              <div class="legenda-item"><span class="dot dot--tersedia"></span> Tersedia</div>
+              <div class="legenda-item"><span class="dot dot--terpilih"></span> Terpilih</div>
+              <div class="legenda-item"><span class="dot dot--penuh"></span> Terisi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-area">
+          <button type="button" class="tab-area is-active" data-area="all">Semua Area (10)</button>
+          <button type="button" class="tab-area" data-area="indoor">Indoor AC (4)</button>
+          <button type="button" class="tab-area" data-area="outdoor">Outdoor Garden (4)</button>
+          <button type="button" class="tab-area" data-area="bar">Bar Counter (2)</button>
+        </div>
+
+        <div class="grid-meja" id="grid-meja">
+
+          <div class="meja-item" data-id="M-01" data-nama="Meja 01" data-area="indoor" data-area-label="Indoor AC" data-kursi="2" data-fasilitas="AC, Colokan, Dekat Jendela">
+            <div class="meja-top">
+              <span class="badge-area">Indoor AC</span>
+              <span class="badge-status status-tersedia">Tersedia</span>
+            </div>
+            <div class="meja-visual">
+              <svg class="meja-vektor" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 17v11M8 24h10M18 28v8M8 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 17v11M48 24H38M38 28v8M48 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="14" y="20" width="28" height="4" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M28 24v11M21 35h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 15h6v3a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-3Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M31 16.5h1.5a1 1 0 0 1 0 2H31" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M27 12c-.5-1 0-1.8.5-2.5M29 12c-.5-1 0-1.8.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="meja-bawah">
+              <strong class="nama-meja">Meja 01</strong>
+              <span class="kapasitas">Maks. 2 Orang</span>
+              <div class="fasilitas-tag">Colokan &bull; Jendela</div>
+            </div>
+          </div>
+
+          <div class="meja-item is-selected" data-id="M-02" data-nama="Meja 02" data-area="indoor" data-area-label="Indoor AC" data-kursi="4" data-fasilitas="AC, Sofa Nyaman, Colokan">
+            <div class="meja-top">
+              <span class="badge-area">Indoor AC</span>
+              <span class="badge-status status-terpilih">Terpilih</span>
+            </div>
+            <div class="meja-visual">
+              <svg class="meja-vektor" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 17v11M8 24h10M18 28v8M8 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 17v11M48 24H38M38 28v8M48 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="14" y="20" width="28" height="4" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M28 24v11M21 35h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 15h6v3a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-3Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M31 16.5h1.5a1 1 0 0 1 0 2H31" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M27 12c-.5-1 0-1.8.5-2.5M29 12c-.5-1 0-1.8.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="meja-bawah">
+              <strong class="nama-meja">Meja 02</strong>
+              <span class="kapasitas">Maks. 4 Orang</span>
+              <div class="fasilitas-tag">Sofa &bull; Colokan</div>
+            </div>
+          </div>
+
+          <div class="meja-item" data-id="M-03" data-nama="Meja 03" data-area="indoor" data-area-label="Indoor AC" data-kursi="6" data-fasilitas="AC, Meja Rapat Komunitas, Wi-Fi Cepat">
+            <div class="meja-top">
+              <span class="badge-area">Indoor AC</span>
+              <span class="badge-status status-tersedia">Tersedia</span>
+            </div>
+            <div class="meja-visual">
+              <svg class="meja-vektor" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 17v11M8 24h10M18 28v8M8 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 17v11M48 24H38M38 28v8M48 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="14" y="20" width="28" height="4" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M28 24v11M21 35h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 15h6v3a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-3Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M31 16.5h1.5a1 1 0 0 1 0 2H31" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M27 12c-.5-1 0-1.8.5-2.5M29 12c-.5-1 0-1.8.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="meja-bawah">
+              <strong class="nama-meja">Meja 03</strong>
+              <span class="kapasitas">Maks. 6 Orang</span>
+              <div class="fasilitas-tag">Komunitas &bull; Rapat</div>
+            </div>
+          </div>
+
+          <div class="meja-item is-booked" data-id="M-04" data-nama="Meja 04" data-area="indoor" data-area-label="Indoor AC" data-kursi="2" data-fasilitas="AC, Pojok Tenang">
+            <div class="meja-top">
+              <span class="badge-area">Indoor AC</span>
+              <span class="badge-status status-penuh">Terisi</span>
+            </div>
+            <div class="meja-visual">
+              <svg class="meja-vektor" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 17v11M8 24h10M18 28v8M8 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 17v11M48 24H38M38 28v8M48 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="14" y="20" width="28" height="4" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M28 24v11M21 35h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 15h6v3a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-3Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M31 16.5h1.5a1 1 0 0 1 0 2H31" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M27 12c-.5-1 0-1.8.5-2.5M29 12c-.5-1 0-1.8.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="meja-bawah">
+              <strong class="nama-meja">Meja 04</strong>
+              <span class="kapasitas">Maks. 2 Orang</span>
+              <div class="fasilitas-tag">Pojok Tenang</div>
+            </div>
+          </div>
+
+          <div class="meja-item" data-id="M-05" data-nama="Meja 05" data-area="outdoor" data-area-label="Outdoor Garden" data-kursi="4" data-fasilitas="Taman Asri, Payung Teduh, Smoking Area">
+            <div class="meja-top">
+              <span class="badge-area">Outdoor Garden</span>
+              <span class="badge-status status-tersedia">Tersedia</span>
+            </div>
+            <div class="meja-visual">
+              <svg class="meja-vektor" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 17v11M8 24h10M18 28v8M8 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 17v11M48 24H38M38 28v8M48 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="14" y="20" width="28" height="4" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M28 24v11M21 35h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 15h6v3a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-3Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M31 16.5h1.5a1 1 0 0 1 0 2H31" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M27 12c-.5-1 0-1.8.5-2.5M29 12c-.5-1 0-1.8.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="meja-bawah">
+              <strong class="nama-meja">Meja 05</strong>
+              <span class="kapasitas">Maks. 4 Orang</span>
+              <div class="fasilitas-tag">Taman &bull; Payung</div>
+            </div>
+          </div>
+
+          <div class="meja-item" data-id="M-06" data-nama="Meja 06" data-area="outdoor" data-area-label="Outdoor Garden" data-kursi="2" data-fasilitas="Udara Terbuka, Santai, Smoking">
+            <div class="meja-top">
+              <span class="badge-area">Outdoor Garden</span>
+              <span class="badge-status status-tersedia">Tersedia</span>
+            </div>
+            <div class="meja-visual">
+              <svg class="meja-vektor" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 17v11M8 24h10M18 28v8M8 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 17v11M48 24H38M38 28v8M48 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="14" y="20" width="28" height="4" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M28 24v11M21 35h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 15h6v3a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-3Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M31 16.5h1.5a1 1 0 0 1 0 2H31" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M27 12c-.5-1 0-1.8.5-2.5M29 12c-.5-1 0-1.8.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="meja-bawah">
+              <strong class="nama-meja">Meja 06</strong>
+              <span class="kapasitas">Maks. 2 Orang</span>
+              <div class="fasilitas-tag">Santai &bull; Smoking</div>
+            </div>
+          </div>
+
+          <div class="meja-item" data-id="M-07" data-nama="Meja 07" data-area="outdoor" data-area-label="Outdoor Garden" data-kursi="4" data-fasilitas="Gazebo Kayu, Lampu Hangat, Taman">
+            <div class="meja-top">
+              <span class="badge-area">Outdoor Garden</span>
+              <span class="badge-status status-tersedia">Tersedia</span>
+            </div>
+            <div class="meja-visual">
+              <svg class="meja-vektor" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 17v11M8 24h10M18 28v8M8 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 17v11M48 24H38M38 28v8M48 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="14" y="20" width="28" height="4" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M28 24v11M21 35h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 15h6v3a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-3Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M31 16.5h1.5a1 1 0 0 1 0 2H31" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M27 12c-.5-1 0-1.8.5-2.5M29 12c-.5-1 0-1.8.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="meja-bawah">
+              <strong class="nama-meja">Meja 07</strong>
+              <span class="kapasitas">Maks. 4 Orang</span>
+              <div class="fasilitas-tag">Gazebo &bull; Lampu</div>
+            </div>
+          </div>
+
+          <div class="meja-item is-booked" data-id="M-08" data-nama="Meja 08" data-area="outdoor" data-area-label="Outdoor Garden" data-kursi="6" data-fasilitas="Meja Panjang Taman">
+            <div class="meja-top">
+              <span class="badge-area">Outdoor Garden</span>
+              <span class="badge-status status-penuh">Terisi</span>
+            </div>
+            <div class="meja-visual">
+              <svg class="meja-vektor" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 17v11M8 24h10M18 28v8M8 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 17v11M48 24H38M38 28v8M48 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="14" y="20" width="28" height="4" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M28 24v11M21 35h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 15h6v3a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-3Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M31 16.5h1.5a1 1 0 0 1 0 2H31" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M27 12c-.5-1 0-1.8.5-2.5M29 12c-.5-1 0-1.8.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="meja-bawah">
+              <strong class="nama-meja">Meja 08</strong>
+              <span class="kapasitas">Maks. 6 Orang</span>
+              <div class="fasilitas-tag">Meja Panjang</div>
+            </div>
+          </div>
+
+          <div class="meja-item" data-id="M-09" data-nama="Meja 09" data-area="bar" data-area-label="Bar Counter" data-kursi="1" data-fasilitas="Barista Slow Bar, Single Seat, Colokan">
+            <div class="meja-top">
+              <span class="badge-area">Bar Counter</span>
+              <span class="badge-status status-tersedia">Tersedia</span>
+            </div>
+            <div class="meja-visual">
+              <svg class="meja-vektor" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 17v11M8 24h10M18 28v8M8 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 17v11M48 24H38M38 28v8M48 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="14" y="20" width="28" height="4" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M28 24v11M21 35h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 15h6v3a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-3Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M31 16.5h1.5a1 1 0 0 1 0 2H31" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M27 12c-.5-1 0-1.8.5-2.5M29 12c-.5-1 0-1.8.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="meja-bawah">
+              <strong class="nama-meja">Meja 09</strong>
+              <span class="kapasitas">1 Orang</span>
+              <div class="fasilitas-tag">Depan Barista</div>
+            </div>
+          </div>
+
+          <div class="meja-item" data-id="M-10" data-nama="Meja 10" data-area="bar" data-area-label="Bar Counter" data-kursi="2" data-fasilitas="Dekat Mesin Espresso, Kursi Tinggi">
+            <div class="meja-top">
+              <span class="badge-area">Bar Counter</span>
+              <span class="badge-status status-tersedia">Tersedia</span>
+            </div>
+            <div class="meja-visual">
+              <svg class="meja-vektor" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 17v11M8 24h10M18 28v8M8 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 17v11M48 24H38M38 28v8M48 28v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="14" y="20" width="28" height="4" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M28 24v11M21 35h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 15h6v3a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-3Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M31 16.5h1.5a1 1 0 0 1 0 2H31" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M27 12c-.5-1 0-1.8.5-2.5M29 12c-.5-1 0-1.8.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="meja-bawah">
+              <strong class="nama-meja">Meja 10</strong>
+              <span class="kapasitas">Maks. 2 Orang</span>
+              <div class="fasilitas-tag">Espresso Bar</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="kolom-kanan">
+      <div class="box box-ringkasan">
+        <h2 class="ringkasan-judul">Ringkasan Reservasi</h2>
+        <p class="ringkasan-sub">Detail reservasi yang Anda pilih.</p>
+
+        <div class="ringkasan-list">
+          <div class="ringkasan-item">
+            <span class="item-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              Tanggal
+            </span>
+            <strong class="item-val" id="sum-tanggal">Hari Ini, 20 Nov 2026</strong>
+          </div>
+
+          <div class="ringkasan-item">
+            <span class="item-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              Waktu Kunjungan
+            </span>
+            <strong class="item-val" id="sum-waktu">16:30 WIB</strong>
+          </div>
+
+          <div class="ringkasan-item">
+            <span class="item-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v4M12 14v4M16 14v4"></path></svg>
+              Meja Pilihan
+            </span>
+            <strong class="item-val" id="sum-meja">Meja 02 (Indoor AC)</strong>
+          </div>
+
+          <div class="ringkasan-item">
+            <span class="item-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              Kapasitas
+            </span>
+            <strong class="item-val" id="sum-kapasitas">Maks. 4 Orang</strong>
+          </div>
+
+          <div class="ringkasan-item">
+            <span class="item-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              Fasilitas
+            </span>
+            <strong class="item-val" id="sum-fasilitas">Sofa Nyaman, Colokan</strong>
+          </div>
+        </div>
+
+        <div class="garis-pembatas"></div>
+
+        <div class="form-pemesan">
+          <div class="form-row">
+            <label for="pemesan-nama">Nama Pemesan</label>
+            <input type="text" id="pemesan-nama" value="Gilby" required>
+            <small class="form-error" id="error-nama"></small>
+          </div>
+          <div class="form-row">
+            <label for="pemesan-telp">Nomor WhatsApp / HP</label>
+            <input type="tel" id="pemesan-telp" value="+62 812-3456-7890" required>
+            <small class="form-error" id="error-telp"></small>
+          </div>
+          <div class="form-row">
+            <label for="pemesan-catatan">Catatan Tambahan (Opsional)</label>
+            <input type="text" id="pemesan-catatan" placeholder="Contoh: Butuh colokan kerja, dll.">
+          </div>
+        </div>
+
+        <div class="garis-pembatas"></div>
+
+        <div class="biaya-row">
+          <span>Biaya Booking Meja</span>
+          <div class="biaya-nilai">
+            <strong style="color:var(--ink, #1a1c1b); font-size:13px; font-weight:700;">Rp 100.000</strong>
+          </div>
+        </div>
+        <div class="biaya-row" style="margin-top: 6px;">
+          <span>Uang Muka / DP (50%)</span>
+          <div class="biaya-nilai">
+            <strong style="color:var(--brown, #463c2d); font-size:14px; font-weight:700;" id="sum-dp">Rp 50.000</strong>
+          </div>
+        </div>
+        <div class="biaya-row" style="margin-top: 6px;">
+          <span>Sisa Bayar di Outlet</span>
+          <div class="biaya-nilai">
+            <span style="color:var(--muted, #7d766d); font-size:12.5px; font-weight:600;">Rp 50.000</span>
+          </div>
+        </div>
+        <p class="biaya-note">Bayar DP 50% (Rp 50.000) sekarang untuk mengunci meja, sisa Rp 50.000 dilunasi di outlet.</p>
+
+        <button type="button" class="btn-konfirmasi" id="btn-submit-reservasi">
+          Konfirmasi
+        </button>
+
+        <p class="syarat-note">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          Meja akan ditahan hingga 15 menit dari jam kedatangan.
+        </p>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<main class="wrap reservasi-wrap layar-dp" id="layar-dp" style="display: none;">
+  <div class="dp-header-nav">
+    <button type="button" class="btn-kembali-step" id="btn-kembali-dp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span>Kembali ke Pilih Meja</span>
+    </button>
+  </div>
+
+  <div class="reservasi-head">
+    <h1 class="judul">Pilih Metode Pembayaran</h1>
+    <p class="subjudul">Pilih metode pembayaran untuk melunasi DP 50% sebesar Rp 50.000.</p>
+  </div>
+
+  <div class="dp-grid-utama">
+    <div class="dp-kolom-metode">
+      <div class="box">
+        <h2 class="box-judul" style="margin-bottom: 16px;">Metode Pembayaran Tersedia</h2>
+        <div class="dp-pilihan-metode">
+          <button type="button" class="tab-dp-metode is-active" data-metode="qris">
+            <span class="metode-ikon-lingkar">QR</span>
+            <div class="metode-teks">
+              <strong>QRIS Instan</strong>
+              <small>GoPay, OVO, DANA, BCA, Mandiri &amp; Semua Bank</small>
+            </div>
+          </button>
+          <button type="button" class="tab-dp-metode" data-metode="bca">
+            <span class="metode-ikon-lingkar">VA</span>
+            <div class="metode-teks">
+              <strong>BCA Virtual Account</strong>
+              <small>Verifikasi otomatis 24 jam</small>
+            </div>
+          </button>
+          <button type="button" class="tab-dp-metode" data-metode="ewallet">
+            <span class="metode-ikon-lingkar">EW</span>
+            <div class="metode-teks">
+              <strong>E-Wallet</strong>
+              <small>DANA, GoPay, OVO, ShopeePay</small>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dp-kolom-ringkasan">
+      <div class="panel-ringkasan">
+        <h3 class="panel-judul">Ringkasan Reservasi</h3>
+        <div class="dp-ringkasan-list">
+          <div class="dp-info-item">
+            <span>Meja &amp; Area:</span>
+            <strong id="dp-detail-meja">Meja 02 (Indoor AC)</strong>
+          </div>
+          <div class="dp-info-item">
+            <span>Waktu Sesi:</span>
+            <strong id="dp-detail-waktu">Hari Ini, 20 Nov 2026 &bull; 16:30 WIB</strong>
+          </div>
+          <div class="dp-info-item">
+            <span>Atas Nama:</span>
+            <strong id="dp-detail-nama">Gilby</strong>
+          </div>
+          <div class="dp-info-item">
+            <span>Nomor WhatsApp:</span>
+            <strong id="dp-detail-telp">-</strong>
+          </div>
+        </div>
+
+        <div class="garis-pembatas"></div>
+
+        <div class="biaya-row">
+          <span>Biaya Booking Meja</span>
+          <div class="biaya-nilai">
+            <strong>Rp 100.000</strong>
+          </div>
+        </div>
+        <div class="biaya-row" style="margin-top: 6px;">
+          <span>Sisa Bayar di Outlet</span>
+          <div class="biaya-nilai">
+            <span>Rp 50.000</span>
+          </div>
+        </div>
+        <div class="biaya-row total-dp-utama-row">
+          <span>Bayar DP Sekarang (50%)</span>
+          <strong class="total-dp-utama-angka">Rp 50.000</strong>
+        </div>
+
+        <div class="dp-notice-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <p>Bayar DP 50% (Rp 50.000) sekarang untuk mengunci meja, sisa Rp 50.000 dibayarkan di outlet.</p>
+        </div>
+
+        <button type="button" class="btn-konfirmasi" id="btn-lanjut-bayar">
+          Bayar
+        </button>
+
+        <button type="button" class="btn-kembali-teks" id="btn-batal-dp">
+          Batal &amp; Ubah Meja
+        </button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<main class="wrap reservasi-wrap layar-bayar-kode" id="layar-bayar-kode" style="display: none;">
+  <div class="dp-header-nav">
+    <button type="button" class="btn-kembali-step" id="btn-kembali-metode">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span>Ubah Metode Pembayaran</span>
+    </button>
+  </div>
+
+  <div class="bayar-wrapper-card">
+    <h1 class="judul" style="margin-bottom: 6px;">Selesaikan Pembayaran DP</h1>
+    <p class="subjudul" style="margin-bottom: 20px;">Lakukan pembayaran DP 50% dari Biaya Booking Meja Rp 100.000.</p>
+
+    <div class="bayar-nominal-pill">
+      <span>Nominal Pembayaran DP (50%)</span>
+      <strong>Rp 50.000</strong>
+    </div>
+
+    <div class="dp-detail-bayar-area" style="margin-top: 20px; text-align: left;">
+      <div class="dp-metode-konten" id="konten-dp-qris">
+        <div class="qris-dp-frame">
+          <img src="assets/qris-kedaiku.png" alt="QRIS KedaiKu" class="qris-dp-img">
+        </div>
+        <p class="qris-dp-instruksi">Scan kode QRIS di atas via m-Banking (BCA, Mandiri, BRI, BNI) atau aplikasi E-Wallet (GoPay, DANA, OVO, ShopeePay).</p>
+      </div>
+
+      <div class="dp-metode-konten" id="konten-dp-bca" style="display: none;">
+        <div class="va-dp-box">
+          <span class="va-dp-label">Nomor Virtual Account BCA:</span>
+          <div class="va-dp-nomor-row">
+            <strong class="va-dp-nomor">8801 9821 7732 1099</strong>
+            <button type="button" class="btn-salin-va" id="btn-salin-va-dp">Salin</button>
+          </div>
+          <span class="va-dp-an">Atas Nama: <strong>KedaiKu Coffee</strong></span>
+        </div>
+        <div class="instruksi-va">
+          <h4>Panduan Transfer BCA:</h4>
+          <ol>
+            <li>Buka BCA mobile / myBCA / ATM BCA.</li>
+            <li>Pilih <strong>m-Transfer &gt; BCA Virtual Account</strong>.</li>
+            <li>Masukkan nomor VA di atas dan konfirmasi nama merchant.</li>
+            <li>Selesaikan transaksi sebesar <strong>Rp 50.000</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="dp-metode-konten" id="konten-dp-ewallet" style="display: none;">
+        <div class="va-dp-box">
+          <span class="va-dp-label">Nomor Akun E-Wallet (DANA/GoPay):</span>
+          <div class="va-dp-nomor-row">
+            <strong class="va-dp-nomor">0812 3456 7890</strong>
+            <button type="button" class="btn-salin-va" id="btn-salin-ewallet-dp">Salin</button>
+          </div>
+          <span class="va-dp-an">Atas Nama: <strong>KedaiKu Merchant</strong></span>
+        </div>
+        <div class="instruksi-va">
+          <h4>Panduan Transfer E-Wallet:</h4>
+          <ol>
+            <li>Buka aplikasi DANA / GoPay / OVO.</li>
+            <li>Pilih menu <strong>Kirim / Transfer</strong>.</li>
+            <li>Kirim ke nomor di atas nominal <strong>Rp 50.000</strong>.</li>
+            <li>Setelah berhasil, klik tombol Selesai di bawah.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="bayar-actions-col">
+      <button type="button" class="btn-konfirmasi" id="btn-bayar-dp">
+        Selesai
+      </button>
+      <button type="button" class="btn-kembali-teks" id="btn-ubah-metode">
+        Kembali ke Pilih Metode
+      </button>
+    </div>
+  </div>
+</main>
+
+<main class="wrap reservasi-wrap layar-sukses" id="layar-sukses" style="display: none;">
+  <div class="sukses-wrapper-card">
+    <div class="sukses-ikon">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <h1 class="sukses-judul">Reservasi Berhasil!</h1>
+    <p class="sukses-desc">Meja Anda telah kami kunci dan amankan di sistem KedaiKu.</p>
+
+    <div class="tiket-reservasi-card">
+      <div class="tiket-reservasi-head">
+        <span class="tiket-label">KODE BOOKING RESERVASI</span>
+        <strong class="tiket-kode" id="modal-kode">KDK-RES-8821</strong>
+      </div>
+      <div class="tiket-reservasi-body">
+        <div class="detail-baris">
+          <span>Waktu Kedatangan:</span>
+          <strong id="modal-detail-waktu">Hari Ini, 20 Nov 2026 &bull; 16:30 WIB</strong>
+        </div>
+        <div class="detail-baris">
+          <span>Meja &amp; Area:</span>
+          <strong id="modal-detail-meja">Meja 02 (Indoor AC)</strong>
+        </div>
+        <div class="detail-baris">
+          <span>Atas Nama:</span>
+          <strong id="modal-detail-nama">Gilby</strong>
+        </div>
+        <div class="detail-baris">
+          <span>Nomor Kontak:</span>
+          <strong id="modal-detail-telp">08123456789</strong>
+        </div>
+        <div class="detail-baris">
+          <span>Biaya Booking Meja:</span>
+          <strong>Rp 100.000</strong>
+        </div>
+        <div class="detail-baris">
+          <span>Status DP (50%):</span>
+          <strong id="modal-detail-dp" style="color: #27ae60;">Lunas (Rp 50.000 via QRIS Instan)</strong>
+        </div>
+        <div class="detail-baris">
+          <span>Sisa Bayar di Outlet:</span>
+          <strong>Rp 50.000</strong>
+        </div>
+        <div class="detail-baris">
+          <span>Lokasi:</span>
+          <strong>KedaiKu Coffee &amp; Eatery - Outlet Utama</strong>
+        </div>
+      </div>
+      <div class="tiket-reservasi-footer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <span>Harap tunjukkan kode booking ini saat tiba. Meja akan ditahan hingga 15 menit dari jam kedatangan.</span>
+      </div>
+    </div>
+
+    <div class="sukses-actions-row">
+      <a href="beranda.html" class="btn-pesan-menu">Pesan Menu Sekarang</a>
+      <button type="button" class="btn-reservasi-lagi" id="btn-tutup-sukses">Buat Reservasi Baru</button>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span class="brand brand--sm">
+      <img src="assets/logo.png" alt="" width="36" height="36">
+      KedaiKu Coffee &amp; Eatery
+    </span>
+    <p>Suasana tenang dan kopi kurasi untuk setiap harimu.</p>
+    <small>© 2026 KedaiKu. Hak cipta dilindungi.</small>
+  </div>
+</footer>
+
+<script src="reservasi.js"></script>
+</body>
+</html>

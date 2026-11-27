@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KedaiKu – Keranjang Belanja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="keranjang.css">
+</head>
+<body class="keranjang-page">
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="beranda.html" title="Kembali ke Beranda">
+      <img src="assets/logo.png" alt="KedaiKu" width="36" height="36">
+      <span>KedaiKu</span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="beranda.html">Menu</a>
+      <a href="reservasi.html">Reservasi</a>
+      <a href="pesanan-berhasil.html">Pesanan</a>
+      <a href="keranjang.html" aria-current="page">Keranjang</a>
+    </nav>
+    <div class="header__right">
+      <label class="search">
+        <img src="assets/icon-search.svg" alt="">
+        <input type="search" placeholder="Cari kopi, pastry, toast..." aria-label="Cari menu">
+      </label>
+      <button class="icon-btn" aria-label="Notifikasi"><img src="assets/icon-bell.svg" alt=""></button>
+      
+      <div class="auth" id="header-auth">
+        <a href="register.html">Daftar</a><span>|</span><a href="login.html">Masuk</a>
+      </div>
+
+      <div class="profil" id="header-profile" style="display: none;">
+        <img src="assets/profile.jpg" alt="Gilby" class="avatar" id="header-avatar">
+        <span class="user-name" id="header-username">Gilby</span>
+        <div class="menu-profil" id="header-menu">
+          <div class="menu-info">
+            <strong id="menu-user-name">Gilby</strong>
+            <small>Member KedaiKu</small>
+          </div>
+          <a href="profile.html" class="menu-item"><strong>Akun Saya</strong> &rarr;</a>
+          <a href="admin.html" class="menu-item">Dasbor Admin &rarr;</a>
+          <button type="button" class="menu-item logout" id="btn-logout">Keluar (Logout)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="keranjang-wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="beranda.html">Beranda</a>
+    <span>&rsaquo;</span>
+    <strong>Keranjang Belanja</strong>
+  </nav>
+
+  <div class="keranjang-header">
+    <div class="keranjang-header-teks">
+      <h1>Keranjang Belanja</h1>
+      <p>Periksa kembali pilihan kopi dan makanan Anda sebelum melanjutkan pesanan.</p>
+    </div>
+    <span class="keranjang-badge" id="badge-total-item">2 Menu</span>
+  </div>
+
+  <div class="keranjang-grid">
+
+    <div class="keranjang-kiri">
+
+      <div class="keranjang-box" id="box-daftar-item">
+
+        <div class="keranjang-toolbar">
+          <label class="toolbar-kiri">
+            <input type="checkbox" id="pilih-semua" checked>
+            <span class="toolbar-label" id="label-pilih-semua">Pilih Semua (2)</span>
+          </label>
+          <button type="button" class="toolbar-hapus" id="btn-hapus-terpilih">Hapus</button>
+        </div>
+
+        <div class="keranjang-list" id="daftar-keranjang"></div>
+
+      </div>
+
+      <div class="keranjang-ajakan">
+        <div class="ajakan-teks">
+          <strong>Ingin menambah menu lainnya?</strong>
+          <p>Temukan pastry hangat, camilan renyah, atau varian kopi racikan baru.</p>
+        </div>
+        <a href="beranda.html" class="btn-tambah-menu">+ Tambah Menu</a>
+      </div>
+
+      <div class="keranjang-box kupon-box">
+        <div class="kupon-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+          <strong>Voucher &amp; Kupon KedaiKu</strong>
+        </div>
+        <div class="kupon-form">
+          <input type="text" id="input-kupon" placeholder="Masukkan kode promo (misal: KEDAIHEMAT)" value="KEDAIHEMAT">
+          <button type="button" class="btn-kupon" id="btn-terapkan-kupon">Terapkan</button>
+        </div>
+        <div class="kupon-pesan" id="kupon-pesan">Kupon KEDAIHEMAT aktif (Diskon 30%)</div>
+      </div>
+
+      <div class="keranjang-kosong" id="keranjang-kosong" style="display: none;">
+        <div class="kosong-ikon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </div>
+        <h2>Keranjang Belanja Masih Kosong</h2>
+        <p>Anda belum menambahkan kopi atau menu lezat lainnya ke dalam keranjang.</p>
+        <a href="beranda.html" class="btn-belanja">Lihat Menu Sekarang</a>
+      </div>
+
+    </div>
+
+    <div class="keranjang-kanan">
+
+      <div class="ringkasan-box" id="box-ringkasan">
+        <h2 class="ringkasan-judul">Ringkasan Belanja</h2>
+
+        <div class="ringkasan-baris">
+          <span id="label-ringkasan-qty">Total Harga (2 menu)</span>
+          <strong id="ringkasan-subtotal">Rp 54.000</strong>
+        </div>
+
+        <div class="ringkasan-baris diskon-baris" id="baris-diskon">
+          <span>Diskon Kupon</span>
+          <strong id="ringkasan-diskon">-Rp 16.200</strong>
+        </div>
+
+        <div class="ringkasan-baris">
+          <span>Biaya Layanan Resto</span>
+          <strong id="ringkasan-layanan">Rp 1.000</strong>
+        </div>
+
+        <div class="ringkasan-garis"></div>
+
+        <div class="ringkasan-total">
+          <div class="total-label-box">
+            <span class="total-label">Total Tagihan</span>
+            <small class="total-subtext">Sudah termasuk pajak resto</small>
+          </div>
+          <strong class="total-angka" id="ringkasan-total">Rp 38.800</strong>
+        </div>
+
+        <button type="button" class="btn-checkout" id="btn-checkout">
+          Lanjut ke Pembayaran
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+
+        <div class="jaminan-box">
+          <div class="jaminan-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Bisa Dine-in (meja) atau Takeaway cepat</span>
+          </div>
+          <div class="jaminan-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Pembayaran instan QRIS, GoPay, OVO, DANA</span>
+          </div>
+          <div class="jaminan-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Kualitas biji kopi &amp; bahan terjamin segar</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<script src="keranjang.js"></script>
+</body>
+</html>

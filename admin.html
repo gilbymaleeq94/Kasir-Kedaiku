@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KedaiKu Admin – Dasbor &amp; Manajemen Kafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="dashboard-viewport">
+  <div class="app-container">
+
+    <header class="topbar">
+      <a href="beranda.html" class="topbar__brand" title="Ke Beranda KedaiKu">
+        <img src="assets/logo.png" alt="KedaiKu" width="40" height="40" class="brand-logo-img">
+        <div class="topbar__brand-title">
+          <span class="topbar__brand-name">KedaiKu</span>
+          <span class="topbar__brand-tag">Pusat Kendali Kafe</span>
+        </div>
+      </a>
+
+      <div class="topbar__search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="global-search" placeholder="Cari menu, kode voucher, transaksi, staf, pelanggan..." aria-label="Cari di dashboard">
+      </div>
+
+      <div class="topbar__actions">
+        <button class="icon-action-btn" aria-label="Notifikasi" title="Notifikasi Baru">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="dot-indicator"></span>
+        </button>
+
+        <button class="icon-action-btn" aria-label="Bantuan" title="Pusat Bantuan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+
+        <div class="topbar__divider"></div>
+
+        <div class="topbar__profile" title="Profil Admin">
+          <div class="avatar-circle">
+            <img src="assets/profile.jpg" alt="Gilby" class="avatar-img">
+          </div>
+          <div class="profile-meta">
+            <span class="profile-name">Gilby</span>
+            <span class="profile-role">Admin</span>
+          </div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-layout">
+
+      <aside class="sidebar">
+        <div class="nav-group">
+          <span class="nav-label">Menu</span>
+          <button class="nav-item is-active" data-view="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button class="nav-item" data-view="laporan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Laporan Penjualan</span>
+            <span class="nav-badge nav-badge--live">Live</span>
+          </button>
+
+          <button class="nav-item" data-view="pelanggan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Data Pelanggan</span>
+            <span class="nav-badge">1.2k</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-label">Manajemen</span>
+          <button class="nav-item" data-view="menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+              <path d="M7 2v20"></path>
+              <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+            </svg>
+            <span>Kelola Menu &amp; Harga</span>
+            <span class="nav-badge">5 Item</span>
+          </button>
+
+          <button class="nav-item" data-view="promo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+              <circle cx="7" cy="15" r="1"></circle>
+              <circle cx="17" cy="15" r="1"></circle>
+            </svg>
+            <span>Promo &amp; Voucher</span>
+            <span class="nav-badge">3 Aktif</span>
+          </button>
+
+          <button class="nav-item" data-view="staf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="19" y1="8" x2="19" y2="14"></line>
+              <line x1="22" y1="11" x2="16" y2="11"></line>
+            </svg>
+            <span>Akun Staf</span>
+          </button>
+
+          <button class="nav-item" data-view="membership">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="8" r="7"></circle>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+            </svg>
+            <span>Parameter Membership</span>
+            <span class="nav-badge nav-badge--accent">Baru</span>
+          </button>
+        </div>
+
+        <div class="sidebar__bottom">
+          <a href="beranda.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Lihat Website Beranda</span>
+          </a>
+
+          <button class="btn-logout" onclick="alert('Sesi admin KedaiKu ditutup.'); window.location.href='login.html';">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Log out</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+
+        <section id="view-dashboard" class="view-section is-visible">
+          <div class="content-header">
+            <div class="content-title-wrap">
+              <h1>Ringkasan Penjualan</h1>
+            </div>
+            <div class="content-controls">
+              <div class="pill-select-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>10 Okt 2026 – 31 Okt 2026</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__label">Total Sales</span>
+                <div class="kpi-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-card__value-row">
+                <span class="kpi-card__value">2500</span>
+                <span class="badge-trend badge-trend--up">↑ 4.9%</span>
+              </div>
+              <span class="kpi-card__foot">Bulan Lalu: 2345</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__label">Customer</span>
+                <div class="kpi-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-card__value-row">
+                <span class="kpi-card__value">110</span>
+                <span class="badge-trend badge-trend--up">↑ 7.5%</span>
+              </div>
+              <span class="kpi-card__foot">Bulan Lalu: 89</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__label">Cup Kopi Terjual</span>
+                <div class="kpi-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-card__value-row">
+                <span class="kpi-card__value">4820</span>
+                <span class="badge-trend badge-trend--up">↑ 12.0%</span>
+              </div>
+              <span class="kpi-card__foot">Target bulan ini: 4500</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__label">Total Pendapatan</span>
+                <div class="kpi-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-card__value-row">
+                <span class="kpi-card__value">Rp 82.206.400</span>
+              </div>
+              <span class="kpi-card__foot">Bulan lalu: Rp 75.850.000</span>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <div>
+                  <h3 class="chart-card__title">Analisis Pendapatan</h3>
+                </div>
+                <div class="pill-select-btn" style="padding:4px 12px;font-size:11px;">
+                  <span>Minggu Ini</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+              </div>
+
+              <div class="chart-box">
+                <div class="chart-grid-lines">
+                  <div class="grid-line"><span class="grid-line-label">30k</span></div>
+                  <div class="grid-line"><span class="grid-line-label">25k</span></div>
+                  <div class="grid-line"><span class="grid-line-label">20k</span></div>
+                  <div class="grid-line"><span class="grid-line-label">15k</span></div>
+                  <div class="grid-line"><span class="grid-line-label">10k</span></div>
+                  <div class="grid-line"><span class="grid-line-label">5k</span></div>
+                  <div class="grid-line"><span class="grid-line-label">0k</span></div>
+                </div>
+
+                <div class="chart-bars-wrap">
+                  <div class="bar-column" title="Jumat: Rp 15.200.000">
+                    <div class="bar-pill" style="height: 58%;"></div>
+                    <span class="bar-label">Jumat</span>
+                  </div>
+                  <div class="bar-column" title="Sabtu: Rp 11.400.000">
+                    <div class="bar-pill" style="height: 44%;"></div>
+                    <span class="bar-label">Sabtu</span>
+                  </div>
+                  <div class="bar-column is-peak" style="--bar-h: 88%;" title="Minggu: Rp 22.430.000">
+                    <div class="bar-tooltip">Rp 22.430.000</div>
+                    <div class="bar-pill" style="height: 88%;"></div>
+                    <span class="bar-label">Minggu</span>
+                  </div>
+                  <div class="bar-column" title="Senin: Rp 12.800.000">
+                    <div class="bar-pill" style="height: 48%;"></div>
+                    <span class="bar-label">Senin</span>
+                  </div>
+                  <div class="bar-column" title="Selasa: Rp 15.600.000">
+                    <div class="bar-pill" style="height: 60%;"></div>
+                    <span class="bar-label">Selasa</span>
+                  </div>
+                  <div class="bar-column" title="Rabu: Rp 21.000.000">
+                    <div class="bar-pill" style="height: 82%;"></div>
+                    <span class="bar-label">Rabu</span>
+                  </div>
+                  <div class="bar-column" title="Kamis: Rp 17.500.000">
+                    <div class="bar-pill" style="height: 68%;"></div>
+                    <span class="bar-label">Kamis</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card__head">
+                <div>
+                  <h3 class="chart-card__title">Total Pendapatan</h3>
+                </div>
+                <div class="chart-card__legend">
+                  <div class="legend-item">
+                    <span class="legend-dot legend-dot--accent"></span>
+                    <span>Profit</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-dot legend-dot--dark"></span>
+                    <span>Bahan Baku</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chart-box">
+                <div class="chart-grid-lines">
+                  <div class="grid-line"><span class="grid-line-label">50k</span></div>
+                  <div class="grid-line"><span class="grid-line-label">40k</span></div>
+                  <div class="grid-line"><span class="grid-line-label">30k</span></div>
+                  <div class="grid-line"><span class="grid-line-label">20k</span></div>
+                  <div class="grid-line"><span class="grid-line-label">10k</span></div>
+                  <div class="grid-line"><span class="grid-line-label">00</span></div>
+                </div>
+
+                <div class="chart-bars-wrap">
+                  <div class="dual-bar-column">
+                    <div class="dual-bar-stack">
+                      <div class="dual-bar-segment dual-bar-segment--accent" style="height: 48px;"></div>
+                      <div class="dual-bar-segment dual-bar-segment--dark" style="height: 38px;"></div>
+                    </div>
+                    <span class="bar-label">Jan</span>
+                  </div>
+                  <div class="dual-bar-column">
+                    <div class="dual-bar-stack">
+                      <div class="dual-bar-segment dual-bar-segment--accent" style="height: 60px;"></div>
+                      <div class="dual-bar-segment dual-bar-segment--dark" style="height: 44px;"></div>
+                    </div>
+                    <span class="bar-label">Feb</span>
+                  </div>
+                  <div class="dual-bar-column">
+                    <div class="dual-bar-stack">
+                      <div class="dual-bar-segment dual-bar-segment--accent" style="height: 68px;"></div>
+                      <div class="dual-bar-segment dual-bar-segment--dark" style="height: 48px;"></div>
+                    </div>
+                    <span class="bar-label">Mar</span>
+                  </div>
+                  <div class="dual-bar-column">
+                    <div class="dual-bar-stack">
+                      <div class="dual-bar-segment dual-bar-segment--accent" style="height: 64px;"></div>
+                      <div class="dual-bar-segment dual-bar-segment--dark" style="height: 52px;"></div>
+                    </div>
+                    <span class="bar-label">Apr</span>
+                  </div>
+                  <div class="dual-bar-column">
+                    <div class="dual-bar-stack">
+                      <div class="dual-bar-segment dual-bar-segment--accent" style="height: 78px;"></div>
+                      <div class="dual-bar-segment dual-bar-segment--dark" style="height: 56px;"></div>
+                    </div>
+                    <span class="bar-label">May</span>
+                  </div>
+                  <div class="dual-bar-column">
+                    <div class="dual-bar-stack">
+                      <div class="dual-bar-segment dual-bar-segment--accent" style="height: 86px;"></div>
+                      <div class="dual-bar-segment dual-bar-segment--dark" style="height: 62px;"></div>
+                    </div>
+                    <span class="bar-label">Jun</span>
+                  </div>
+                  <div class="dual-bar-column">
+                    <div class="dual-bar-stack">
+                      <div class="dual-bar-segment dual-bar-segment--accent" style="height: 54px;"></div>
+                      <div class="dual-bar-segment dual-bar-segment--dark" style="height: 42px;"></div>
+                    </div>
+                    <span class="bar-label">Jul</span>
+                  </div>
+                  <div class="dual-bar-column">
+                    <div class="dual-bar-stack">
+                      <div class="dual-bar-segment dual-bar-segment--accent" style="height: 66px;"></div>
+                      <div class="dual-bar-segment dual-bar-segment--dark" style="height: 46px;"></div>
+                    </div>
+                    <span class="bar-label">Aug</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="data-card">
+            <div class="data-card__head">
+              <div class="data-card__title-row">
+                <h3 class="data-card__title">Pesanan Terbaru</h3>
+              </div>
+              <div class="table-filter-bar">
+                <div class="table-search-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="order-search" placeholder="Cari order atau nama pelanggan...">
+                </div>
+                <div class="pill-select-btn" style="padding:6px 14px;font-size:11px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line></svg>
+                  <span>Sort by: Terbaru</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table" id="orders-table">
+                <thead>
+                  <tr>
+                    <th width="30"></th>
+                    <th>Order Id</th>
+                    <th>Tanggal &amp; Waktu</th>
+                    <th>Customer</th>
+                    <th>Kategori Menu</th>
+                    <th>Tipe Pesanan</th>
+                    <th>Status</th>
+                    <th>Item</th>
+                    <th style="text-align:right;">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><input type="checkbox"></td>
+                    <td><strong>#KD-878909</strong></td>
+                    <td>31 Okt 2026, 12:45</td>
+                    <td><strong>Dimas Raditya</strong></td>
+                    <td>Kopi Susu, Toast</td>
+                    <td><span class="status-pill status-pill--silver">Dine-in (Meja 04)</span></td>
+                    <td><span class="status-pill status-pill--pending">Tertunda</span></td>
+                    <td>2 Item</td>
+                    <td style="text-align:right;"><strong>Rp 57.000</strong></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox"></td>
+                    <td><strong>#KD-878908</strong></td>
+                    <td>31 Okt 2026, 12:40</td>
+                    <td><strong>Nadia Almira</strong></td>
+                    <td>Matcha Latte, Croissant</td>
+                    <td><span class="status-pill status-pill--silver">Take Away</span></td>
+                    <td><span class="status-pill status-pill--completed">Selesai</span></td>
+                    <td>3 Item</td>
+                    <td style="text-align:right;"><strong>Rp 82.000</strong></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox"></td>
+                    <td><strong>#KD-878907</strong></td>
+                    <td>31 Okt 2026, 12:35</td>
+                    <td><strong>Budi Santoso</strong></td>
+                    <td>Caramel Macchiato</td>
+                    <td><span class="status-pill status-pill--silver">Dine-in (Meja 02)</span></td>
+                    <td><span class="status-pill status-pill--completed">Selesai</span></td>
+                    <td>1 Item</td>
+                    <td style="text-align:right;"><strong>Rp 34.000</strong></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox"></td>
+                    <td><strong>#KD-878906</strong></td>
+                    <td>31 Okt 2026, 12:20</td>
+                    <td><strong>Clara Sinta</strong></td>
+                    <td>Manual Brew, Toast</td>
+                    <td><span class="status-pill status-pill--silver">Take Away</span></td>
+                    <td><span class="status-pill status-pill--completed">Selesai</span></td>
+                    <td>2 Item</td>
+                    <td style="text-align:right;"><strong>Rp 65.000</strong></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox"></td>
+                    <td><strong>#KD-878905</strong></td>
+                    <td>31 Okt 2026, 12:12</td>
+                    <td><strong>Ahmad Fauzi</strong></td>
+                    <td>Kopi Susu Aren Spesial</td>
+                    <td><span class="status-pill status-pill--silver">Dine-in (Meja 08)</span></td>
+                    <td><span class="status-pill status-pill--completed">Selesai</span></td>
+                    <td>4 Item</td>
+                    <td style="text-align:right;"><strong>Rp 88.000</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-menu" class="view-section">
+          <div class="content-header">
+            <div class="content-title-wrap">
+              <h1>Kelola Menu &amp; Harga</h1>
+              <p>Atur ketersediaan produk, perbarui harga reguler &amp; large, dan kelola menu kafe</p>
+            </div>
+            <div class="content-controls">
+              <button class="btn-primary" onclick="openModal('modal-add-menu')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Tambah Menu Baru</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;overflow-x:auto;">
+            <button class="pill-select-btn" style="background:var(--accent);color:#fff;border-color:var(--accent);">Semua (5)</button>
+            <button class="pill-select-btn">Espresso Base (2)</button>
+            <button class="pill-select-btn">Non-Coffee (1)</button>
+            <button class="pill-select-btn">Pastry &amp; Toast (2)</button>
+          </div>
+
+          <div class="menu-grid" id="menu-container">
+            <div class="menu-admin-card">
+              <img class="menu-admin-card__img" src="assets/hero.png" alt="Kopi Susu Aren">
+              <div class="menu-admin-card__body">
+                <span class="menu-admin-card__category">Espresso Base</span>
+                <h4 class="menu-admin-card__title">Kopi Susu Aren Spesial</h4>
+                <p style="font-size:12px;color:var(--muted);">Espresso ganda, susu sapi murni, dan gula aren nusantara organik.</p>
+                <div class="menu-admin-card__price-row">
+                  <div>
+                    <span style="font-size:10px;color:var(--muted);display:block;">HARGA DASAR</span>
+                    <span class="menu-admin-card__price">Rp 22.000</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:11px;font-weight:600;">Tersedia</span>
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-admin-card">
+              <img class="menu-admin-card__img" src="caramel.jpg" alt="Caramel Macchiato">
+              <div class="menu-admin-card__body">
+                <span class="menu-admin-card__category">Espresso Base</span>
+                <h4 class="menu-admin-card__title">Caramel Macchiato</h4>
+                <p style="font-size:12px;color:var(--muted);">Krim lembut, sirup karamel bakar dengan sentuhan vanilla madu.</p>
+                <div class="menu-admin-card__price-row">
+                  <div>
+                    <span style="font-size:10px;color:var(--muted);display:block;">HARGA DASAR</span>
+                    <span class="menu-admin-card__price">Rp 28.000</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:11px;font-weight:600;">Tersedia</span>
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-admin-card">
+              <img class="menu-admin-card__img" src="assets/card-3.png" alt="Choco Croissant">
+              <div class="menu-admin-card__body">
+                <span class="menu-admin-card__category">Pastry &amp; Toast</span>
+                <h4 class="menu-admin-card__title">Choco Croissant</h4>
+                <p style="font-size:12px;color:var(--muted);">Pastry renyah berlapis dengan isian dark chocolate couverture premium.</p>
+                <div class="menu-admin-card__price-row">
+                  <div>
+                    <span style="font-size:10px;color:var(--muted);display:block;">HARGA DASAR</span>
+                    <span class="menu-admin-card__price">Rp 25.000</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:11px;font-weight:600;">Tersedia</span>
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-admin-card">
+              <img class="menu-admin-card__img" src="assets/card-4.png" alt="Matcha Oat Latte">
+              <div class="menu-admin-card__body">
+                <span class="menu-admin-card__category">Non-Coffee</span>
+                <h4 class="menu-admin-card__title">Matcha Oat Latte</h4>
+                <p style="font-size:12px;color:var(--muted);">Matcha murni Uji, susu gandum lembut dengan buih microfoam halus.</p>
+                <div class="menu-admin-card__price-row">
+                  <div>
+                    <span style="font-size:10px;color:var(--muted);display:block;">HARGA DASAR</span>
+                    <span class="menu-admin-card__price">Rp 32.000</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:11px;font-weight:600;">Tersedia</span>
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-admin-card">
+              <img class="menu-admin-card__img" src="assets/card-5.png" alt="Toast Beef Truffle">
+              <div class="menu-admin-card__body">
+                <span class="menu-admin-card__category">Pastry &amp; Toast</span>
+                <h4 class="menu-admin-card__title">Toast Beef Truffle</h4>
+                <p style="font-size:12px;color:var(--muted);">Roti panggang mentega tebal, sliced beef asap, keju lumer, minyak truffle.</p>
+                <div class="menu-admin-card__price-row">
+                  <div>
+                    <span style="font-size:10px;color:var(--muted);display:block;">HARGA DASAR</span>
+                    <span class="menu-admin-card__price">Rp 35.000</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:11px;font-weight:600;">Tersedia</span>
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-promo" class="view-section">
+          <div class="content-header">
+            <div class="content-title-wrap">
+              <h1>Kelola Promo &amp; Voucher</h1>
+              <p>Rilis kode kupon diskon, batas kuota transaksi, dan jadwal masa berlaku</p>
+            </div>
+            <div class="content-controls">
+              <button class="btn-primary" onclick="openModal('modal-add-promo')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Buat Voucher Baru</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="voucher-grid">
+            <div class="voucher-card">
+              <span class="status-pill status-pill--active voucher-card__badge">Aktif</span>
+              <span class="voucher-card__code">KEDAIHEMAT</span>
+              <p class="voucher-card__desc"><strong>Diskon 30% Pengguna Baru</strong><br>Potongan langsung maksimal Rp 20.000 dengan minimal belanja Rp 40.000.</p>
+              <div class="voucher-card__meta">
+                <span>Kuota: 340 / 500 Terpakai</span>
+                <span>Berlaku s/d: 30 Nov 2026</span>
+              </div>
+            </div>
+
+            <div class="voucher-card">
+              <span class="status-pill status-pill--active voucher-card__badge">Aktif</span>
+              <span class="voucher-card__code">SENINSEMANGAT</span>
+              <p class="voucher-card__desc"><strong>Potongan Flat Rp 10.000</strong><br>Khusus menu espresso &amp; manual brew setiap hari Senin di KedaiKu.</p>
+              <div class="voucher-card__meta">
+                <span>Kuota: 120 / 200 Terpakai</span>
+                <span>Berlaku s/d: 15 Nov 2026</span>
+              </div>
+            </div>
+
+            <div class="voucher-card">
+              <span class="status-pill status-pill--active voucher-card__badge">Aktif</span>
+              <span class="voucher-card__code">NGOPIASIK15</span>
+              <p class="voucher-card__desc"><strong>Diskon 15% All Menu Pastry</strong><br>Berlaku untuk bundling kopi dengan bakery/toast hangat.</p>
+              <div class="voucher-card__meta">
+                <span>Kuota: 88 / 150 Terpakai</span>
+                <span>Berlaku s/d: 20 Nov 2026</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-laporan" class="view-section">
+          <div class="content-header">
+            <div class="content-title-wrap">
+              <h1>Laporan Penjualan KedaiKu</h1>
+              <p>Rincian omset penjualan berdasarkan kategori menu, porsi terjual, dan metode pembayaran</p>
+            </div>
+            <div class="content-controls">
+              <button class="btn-secondary" onclick="showToast('Laporan penjualan berhasil diunduh (Excel/CSV)!')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Export Laporan</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="data-card">
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Kategori Menu</th>
+                    <th>Total Transaksi</th>
+                    <th>Porsi / Cups Terjual</th>
+                    <th>Menu Terlaris</th>
+                    <th>Kontribusi Omset</th>
+                    <th>Omset Bulan Ini</th>
+                    <th>Pertumbuhan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Espresso Base</strong></td>
+                    <td>1.120 Pesanan</td>
+                    <td>2.150 Cups</td>
+                    <td>Kopi Susu Aren Spesial</td>
+                    <td><span class="status-pill status-pill--gold">42%</span></td>
+                    <td><strong style="color:var(--brown);">Rp 34.520.000</strong></td>
+                    <td><span class="badge-trend badge-trend--up">↑ 14.2%</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Non-Coffee</strong></td>
+                    <td>580 Pesanan</td>
+                    <td>940 Cups</td>
+                    <td>Matcha Oat Latte</td>
+                    <td><span class="status-pill status-pill--silver">24%</span></td>
+                    <td><strong style="color:var(--brown);">Rp 19.730.000</strong></td>
+                    <td><span class="badge-trend badge-trend--up">↑ 9.5%</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pastry &amp; Toast</strong></td>
+                    <td>460 Pesanan</td>
+                    <td>880 Porsi</td>
+                    <td>Toast Beef Truffle &amp; Croissant</td>
+                    <td><span class="status-pill status-pill--silver">21%</span></td>
+                    <td><strong style="color:var(--brown);">Rp 17.260.000</strong></td>
+                    <td><span class="badge-trend badge-trend--up">↑ 7.8%</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Manual Brew</strong></td>
+                    <td>340 Pesanan</td>
+                    <td>510 Cups</td>
+                    <td>Hazelnut Iced Coffee</td>
+                    <td><span class="status-pill status-pill--silver">13%</span></td>
+                    <td><strong style="color:var(--brown);">Rp 10.696.400</strong></td>
+                    <td><span class="badge-trend badge-trend--up">↑ 5.4%</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="data-card">
+            <h3 class="data-card__title">Distribusi Metode Pembayaran</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:16px;">
+              <div style="background:var(--s1);padding:16px;border-radius:var(--radius-md);display:flex;flex-direction:column;gap:4px;">
+                <span style="font-size:11px;color:var(--muted);font-weight:600;">QRIS (BCA, GoPay, OVO)</span>
+                <strong style="font-size:18px;color:var(--brown);">Rp 55.900.000</strong>
+                <small style="color:var(--green);font-weight:600;">68% dari total transaksi</small>
+              </div>
+              <div style="background:var(--s1);padding:16px;border-radius:var(--radius-md);display:flex;flex-direction:column;gap:4px;">
+                <span style="font-size:11px;color:var(--muted);font-weight:600;">Kartu Debit &amp; Kredit EDC</span>
+                <strong style="font-size:18px;color:var(--brown);">Rp 18.085.000</strong>
+                <small style="color:var(--muted);font-weight:600;">22% dari total transaksi</small>
+              </div>
+              <div style="background:var(--s1);padding:16px;border-radius:var(--radius-md);display:flex;flex-direction:column;gap:4px;">
+                <span style="font-size:11px;color:var(--muted);font-weight:600;">Uang Tunai (Cash POS)</span>
+                <strong style="font-size:18px;color:var(--brown);">Rp 8.221.400</strong>
+                <small style="color:var(--muted);font-weight:600;">10% dari total transaksi</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-pelanggan" class="view-section">
+          <div class="content-header">
+            <div class="content-title-wrap">
+              <h1>Data Pelanggan &amp; Member</h1>
+              <p>Kelola riwayat belanja pelanggan, poin loyalitas, dan status tier</p>
+            </div>
+            <div class="content-controls">
+              <div class="table-search-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" placeholder="Cari nomor HP, email, nama...">
+              </div>
+            </div>
+          </div>
+
+          <div class="data-card">
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>ID Member</th>
+                    <th>Nama Pelanggan</th>
+                    <th>Kontak / Email</th>
+                    <th>Tier Membership</th>
+                    <th>Total Kunjungan</th>
+                    <th>Total Belanja</th>
+                    <th>Poin Reward</th>
+                    <th>Status Akun</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>#MBR-00124</strong></td>
+                    <td><strong>Dimas Raditya</strong></td>
+                    <td>0812-3456-7890<br><small style="color:var(--muted);">dimas@gmail.com</small></td>
+                    <td><span class="status-pill status-pill--gold">★ Gold Member</span></td>
+                    <td>18 Transaksi</td>
+                    <td>Rp 840.000</td>
+                    <td><strong>420 Poin</strong></td>
+                    <td><span class="status-pill status-pill--active">Aktif</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#MBR-00125</strong></td>
+                    <td><strong>Nadia Almira</strong></td>
+                    <td>0856-9988-1122<br><small style="color:var(--muted);">nadia.a@yahoo.com</small></td>
+                    <td><span class="status-pill" style="background:#e0f2f1;color:#00796b;">✦ Platinum</span></td>
+                    <td>34 Transaksi</td>
+                    <td>Rp 2.150.000</td>
+                    <td><strong>1.120 Poin</strong></td>
+                    <td><span class="status-pill status-pill--active">Aktif</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#MBR-00126</strong></td>
+                    <td><strong>Budi Santoso</strong></td>
+                    <td>0877-2233-4455<br><small style="color:var(--muted);">budi.s@outlook.com</small></td>
+                    <td><span class="status-pill status-pill--silver">Silver Member</span></td>
+                    <td>7 Transaksi</td>
+                    <td>Rp 245.000</td>
+                    <td><strong>120 Poin</strong></td>
+                    <td><span class="status-pill status-pill--active">Aktif</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#MBR-00127</strong></td>
+                    <td><strong>Clara Sinta</strong></td>
+                    <td>0813-8877-6655<br><small style="color:var(--muted);">clara@studio.id</small></td>
+                    <td><span class="status-pill status-pill--bronze">Bronze (Dasar)</span></td>
+                    <td>2 Transaksi</td>
+                    <td>Rp 65.000</td>
+                    <td><strong>30 Poin</strong></td>
+                    <td><span class="status-pill status-pill--active">Aktif</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-staf" class="view-section">
+          <div class="content-header">
+            <div class="content-title-wrap">
+              <h1>Akun Staf KedaiKu</h1>
+              <p>Kelola hak akses kasir, barista, dan supervisor untuk operasional harian kafe</p>
+            </div>
+            <div class="content-controls">
+              <button class="btn-primary" onclick="openModal('modal-add-staff')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Tambah Akun Staf</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="data-card">
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>ID Staf</th>
+                    <th>Nama Lengkap</th>
+                    <th>Posisi &amp; Shift</th>
+                    <th>Peran / Role</th>
+                    <th>Email Login</th>
+                    <th>Akses POS</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>STF-0101</strong></td>
+                    <td><strong>Rangga Pratama</strong></td>
+                    <td>Operational Manager (Full Time)</td>
+                    <td><span class="status-pill status-pill--gold">Store Manager</span></td>
+                    <td>rangga.manager@kedaiku.id</td>
+                    <td>Full Admin</td>
+                    <td><span class="status-pill status-pill--active">Aktif</span></td>
+                    <td style="text-align:right;">
+                      <button class="btn-icon-xs" title="Edit Akun"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>STF-0102</strong></td>
+                    <td><strong>Siti Rahma</strong></td>
+                    <td>Coffee Bar (Shift Pagi)</td>
+                    <td><span class="status-pill status-pill--silver">Head Barista</span></td>
+                    <td>siti.barista@kedaiku.id</td>
+                    <td>Katalog &amp; Order</td>
+                    <td><span class="status-pill status-pill--active">Aktif</span></td>
+                    <td style="text-align:right;">
+                      <button class="btn-icon-xs" title="Edit Akun"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>STF-0103</strong></td>
+                    <td><strong>Kevin Ardiansyah</strong></td>
+                    <td>Front Counter (Shift Sore)</td>
+                    <td><span class="status-pill status-pill--silver">Kasir &amp; Barista</span></td>
+                    <td>kevin.kasir@kedaiku.id</td>
+                    <td>Kasir POS</td>
+                    <td><span class="status-pill status-pill--active">Aktif</span></td>
+                    <td style="text-align:right;">
+                      <button class="btn-icon-xs" title="Edit Akun"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>STF-0104</strong></td>
+                    <td><strong>Fahmi Reza</strong></td>
+                    <td>Floor &amp; Stock (Shift Sore)</td>
+                    <td><span class="status-pill status-pill--gold">Supervisor Shift</span></td>
+                    <td>fahmi.spv@kedaiku.id</td>
+                    <td>Full POS &amp; Stock</td>
+                    <td><span class="status-pill status-pill--active">Aktif</span></td>
+                    <td style="text-align:right;">
+                      <button class="btn-icon-xs" title="Edit Akun"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-membership" class="view-section">
+          <div class="content-header">
+            <div class="content-title-wrap">
+              <h1>Pengaturan Parameter Program Membership</h1>
+              <p>Konfigurasi syarat jumlah transaksi, minimal pembelian akumulatif, dan persentase diskon per tier.</p>
+            </div>
+            <div class="content-controls">
+              <button class="btn-primary" id="save-membership-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Simpan Perubahan Parameter</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="param-grid">
+            <div class="tier-config-card tier-config-card--silver">
+              <div class="tier-config-card__head">
+                <h3 class="tier-title">Silver Member</h3>
+                <span class="status-pill status-pill--silver">Tier 1</span>
+              </div>
+              <p style="font-size:12px;color:var(--muted);">Tingkat awal untuk pelanggan setia yang mulai rutin ngopi.</p>
+
+              <div class="form-group">
+                <label class="form-label">Syarat Jumlah Transaksi</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" id="silver-trans" value="5" min="1">
+                  <span class="input-suffix">x Order</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Minimal Akumulasi Pembelian</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" id="silver-spend" value="200000" step="10000">
+                  <span class="input-suffix">Rp</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Persentase Diskon Member</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" id="silver-discount" value="5" min="1" max="100">
+                  <span class="input-suffix">%</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Multiplier Poin Reward</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" value="1.2" step="0.1" readonly style="opacity:0.8;">
+                  <span class="input-suffix">x</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tier-config-card tier-config-card--gold">
+              <div class="tier-config-card__head">
+                <h3 class="tier-title">Gold Member</h3>
+                <span class="status-pill status-pill--gold">★ Tier 2</span>
+              </div>
+              <p style="font-size:12px;color:var(--muted);">Tingkat favorit untuk pencinta kopi harian &amp; penikmat promo spesial.</p>
+
+              <div class="form-group">
+                <label class="form-label">Syarat Jumlah Transaksi</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" id="gold-trans" value="15" min="1">
+                  <span class="input-suffix">x Order</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Minimal Akumulasi Pembelian</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" id="gold-spend" value="750000" step="50000">
+                  <span class="input-suffix">Rp</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Persentase Diskon Member</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" id="gold-discount" value="10" min="1" max="100">
+                  <span class="input-suffix">%</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Multiplier Poin Reward</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" value="1.5" step="0.1" readonly style="opacity:0.8;">
+                  <span class="input-suffix">x</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tier-config-card tier-config-card--platinum">
+              <div class="tier-config-card__head">
+                <h3 class="tier-title">Platinum VIP</h3>
+                <span class="status-pill" style="background:var(--accent-light);color:var(--accent);">✦ VIP Tier</span>
+              </div>
+              <p style="font-size:12px;color:var(--muted);">Kasta tertinggi komunitas KedaiKu dengan fasilitas prioritas.</p>
+
+              <div class="form-group">
+                <label class="form-label">Syarat Jumlah Transaksi</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" id="plat-trans" value="30" min="1">
+                  <span class="input-suffix">x Order</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Minimal Akumulasi Pembelian</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" id="plat-spend" value="2000000" step="100000">
+                  <span class="input-suffix">Rp</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Persentase Diskon Member</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" id="plat-discount" value="15" min="1" max="100">
+                  <span class="input-suffix">%</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Multiplier Poin Reward</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" value="2.0" step="0.1" readonly style="opacity:0.8;">
+                  <span class="input-suffix">x</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="data-card" style="margin-top:4px;">
+            <h3 class="data-card__title">Aturan Poin &amp; Bonus Tambahan</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:16px;">
+              <div class="form-group">
+                <label class="form-label">Masa Berlaku Poin Loyalitas</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" value="12">
+                  <span class="input-suffix">Bulan</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kupon Ulang Tahun Member</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" class="form-input" value="25">
+                  <span class="input-suffix">% Potongan</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Konversi Belanja ke Poin</label>
+                <div class="input-suffix-wrap">
+                  <input type="text" class="form-input" value="Setiap Rp 10.000 = 1 Poin" readonly style="opacity:0.9;">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-add-menu">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title">Tambah Menu Baru</h3>
+      <button class="modal-close-btn" onclick="closeModal('modal-add-menu')">&times;</button>
+    </div>
+    <form id="form-add-menu" onsubmit="event.preventDefault(); submitMenu();">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-group">
+          <label class="form-label">Nama Menu</label>
+          <input type="text" id="new-menu-name" class="form-input" placeholder="Contoh: Hazelnut Iced Latte" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kategori</label>
+          <select id="new-menu-cat" class="form-input">
+            <option value="Espresso Base">Espresso Base</option>
+            <option value="Manual Brew">Manual Brew</option>
+            <option value="Non-Coffee">Non-Coffee</option>
+            <option value="Pastry & Toast">Pastry &amp; Toast</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Harga Dasar (Rp)</label>
+          <input type="number" id="new-menu-price" class="form-input" placeholder="28000" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Deskripsi Singkat</label>
+          <input type="text" id="new-menu-desc" class="form-input" placeholder="Paduan espresso dan sirup hazelnut harum...">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('modal-add-menu')">Batal</button>
+        <button type="submit" class="btn-primary">Simpan Menu</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-add-promo">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title">Buat Voucher Promo Baru</h3>
+      <button class="modal-close-btn" onclick="closeModal('modal-add-promo')">&times;</button>
+    </div>
+    <form onsubmit="event.preventDefault(); showToast('Voucher promo baru berhasil diterbitkan!'); closeModal('modal-add-promo');">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-group">
+          <label class="form-label">Kode Voucher (Huruf Besar)</label>
+          <input type="text" class="form-input" placeholder="CONTOH: NGOPIHEBAT20" style="text-transform:uppercase;" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Besaran Diskon (%)</label>
+          <input type="number" class="form-input" placeholder="20" min="1" max="100" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Minimal Belanja (Rp)</label>
+          <input type="number" class="form-input" placeholder="50000" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kuota Kupon</label>
+          <input type="number" class="form-input" placeholder="100" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('modal-add-promo')">Batal</button>
+        <button type="submit" class="btn-primary">Terbitkan Voucher</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-add-staff">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title">Tambah Akun Staf KedaiKu</h3>
+      <button class="modal-close-btn" onclick="closeModal('modal-add-staff')">&times;</button>
+    </div>
+    <form onsubmit="event.preventDefault(); showToast('Akun staf berhasil ditambahkan!'); closeModal('modal-add-staff');">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap</label>
+          <input type="text" class="form-input" placeholder="Nama staf" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Shift Kerja</label>
+          <select class="form-input">
+            <option>Shift Pagi (07:30 - 15:30)</option>
+            <option>Shift Sore (15:00 - 23:00)</option>
+            <option>Full Time (Fleksibel)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Peran / Role</label>
+          <select class="form-input">
+            <option>Store Manager</option>
+            <option>Head Barista</option>
+            <option>Barista &amp; Kasir</option>
+            <option>Supervisor Shift</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Staf</label>
+          <input type="email" class="form-input" placeholder="staf@kedaiku.id" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('modal-add-staff')">Batal</button>
+        <button type="submit" class="btn-primary">Buat Akun</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast-notice" class="toast-notice">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+  <span id="toast-text">Perubahan berhasil disimpan!</span>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

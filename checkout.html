@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KedaiKu – Checkout &amp; Pembayaran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body class="checkout-page">
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="beranda.html" title="Kembali ke Beranda">
+      <img src="assets/logo.png" alt="KedaiKu" width="36" height="36">
+      <span>KedaiKu</span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="beranda.html">Menu</a>
+      <a href="reservasi.html">Reservasi</a>
+      <a href="pesanan-berhasil.html">Pesanan</a>
+      <a href="keranjang.html">Keranjang</a>
+    </nav>
+    <div class="header__right">
+      <label class="search">
+        <img src="assets/icon-search.svg" alt="">
+        <input type="search" placeholder="Cari kopi, pastry, toast..." aria-label="Cari menu">
+      </label>
+      <button class="icon-btn" aria-label="Notifikasi"><img src="assets/icon-bell.svg" alt=""></button>
+      
+      <div class="auth" id="header-auth">
+        <a href="register.html">Daftar</a><span>|</span><a href="login.html">Masuk</a>
+      </div>
+
+      <div class="profil" id="header-profile" style="display: none;">
+        <img src="assets/profile.jpg" alt="Gilby" class="avatar" id="header-avatar">
+        <span class="user-name" id="header-username">Gilby</span>
+        <div class="menu-profil" id="header-menu">
+          <div class="menu-info">
+            <strong id="menu-user-name">Gilby</strong>
+            <small>Member KedaiKu</small>
+          </div>
+          <a href="profile.html" class="menu-item"><strong>Akun Saya</strong> &rarr;</a>
+          <a href="admin.html" class="menu-item">Dasbor Admin &rarr;</a>
+          <button type="button" class="menu-item logout" id="btn-logout">Keluar (Logout)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="checkout-wrap">
+  
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="beranda.html">Beranda</a>
+    <span>&rsaquo;</span>
+    <a href="keranjang.html">Keranjang</a>
+    <span>&rsaquo;</span>
+    <strong>Checkout &amp; Pembayaran</strong>
+  </nav>
+
+  <div class="checkout-header">
+    <h1>Selesaikan Pesanan Anda</h1>
+    <p>Periksa detail pesanan dan pilih metode pembayaran favorit Anda.</p>
+  </div>
+
+  <div class="checkout-grid">
+
+    <div class="kolom-kiri">
+
+      <section class="box-checkout">
+        <h2 class="box-judul">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          Menu yang Dipesan
+        </h2>
+        
+        <div id="checkout-items-list">
+          <div class="produk-card">
+            <img src="assets/card-1.png" alt="Produk" class="produk-thumb" id="checkout-img">
+            <div class="produk-info">
+              <h3 class="produk-nama" id="checkout-name">Kopi Susu Aren Spesial</h3>
+              <p class="produk-varian" id="checkout-varian">Varian: Large (16 oz), Normal Sugar, Susu Gandum (Oat Milk)</p>
+              <div class="produk-catatan" id="checkout-catatan" style="display: none;"></div>
+              <div class="produk-harga-row">
+                <span class="produk-qty" id="checkout-qty">1x Porsi</span>
+                <strong class="produk-total" id="checkout-subtotal">Rp 22.000</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="box-checkout">
+        <h2 class="box-judul">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+          Opsi Penyajian
+        </h2>
+        <div class="opsi-list">
+          <div class="opsi-item is-selected" data-opsi="dine-in">
+            <span class="opsi-radio"></span>
+            <span class="opsi-label">Dine-in (Makan di Tempat)</span>
+          </div>
+          <div class="opsi-item" data-opsi="takeaway">
+            <span class="opsi-radio"></span>
+            <span class="opsi-label">Takeaway (Bawa Pulang)</span>
+          </div>
+        </div>
+        <div class="opsi-detail-input" id="box-nomor-meja">
+          <label for="input-nomor-meja">Nomor Meja (Opsional jika sudah reservasi / duduk di meja):</label>
+          <input type="text" id="input-nomor-meja" placeholder="Contoh: Meja 02 / Area Bar Counter" value="Meja 02">
+        </div>
+      </section>
+
+      <section class="box-checkout">
+        <h2 class="box-judul">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+          Metode Pembayaran
+        </h2>
+
+        <div class="metode-list" id="metode-pembayaran-list">
+          
+          <div class="metode-item" data-method="dana">
+            <div class="metode-kiri">
+              <span class="metode-radio"></span>
+              <div class="metode-teks">
+                <strong class="metode-nama">DANA (E-Wallet)</strong>
+                <span class="metode-desc">Koneksikan dompet digital favorit</span>
+              </div>
+            </div>
+            <div class="metode-badge">
+              <span class="badge-tag">DANA</span>
+            </div>
+          </div>
+
+          <div class="metode-item is-selected" data-method="qris">
+            <div class="metode-kiri">
+              <span class="metode-radio"></span>
+              <div class="metode-teks">
+                <strong class="metode-nama">QRIS Instant</strong>
+                <span class="metode-desc">Semua Bank &amp; E-Wallet via scan kamera</span>
+              </div>
+            </div>
+            <div class="metode-badge">
+              <span class="badge-tag badge-tag--qris">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                QRIS
+              </span>
+            </div>
+          </div>
+
+          <div class="metode-item" data-method="bca">
+            <div class="metode-kiri">
+              <span class="metode-radio"></span>
+              <div class="metode-teks">
+                <strong class="metode-nama">BCA Virtual Account</strong>
+                <span class="metode-desc">Konfirmasi otomatis tanpa bukti bayar</span>
+              </div>
+            </div>
+            <div class="metode-badge">
+              <span class="badge-tag">BCA</span>
+            </div>
+          </div>
+
+          <div class="metode-item" data-method="bank">
+            <div class="metode-kiri">
+              <span class="metode-radio"></span>
+              <div class="metode-teks">
+                <strong class="metode-nama">Mandiri / BRI / BNI</strong>
+                <span class="metode-desc">Pilihan bank nasional lainnya</span>
+              </div>
+            </div>
+            <div class="metode-badge">
+              <span class="badge-tag">BANK</span>
+            </div>
+          </div>
+
+          <div class="metode-item" data-method="card">
+            <div class="metode-kiri">
+              <span class="metode-radio"></span>
+              <div class="metode-teks">
+                <strong class="metode-nama">Kartu Debit / Kredit</strong>
+                <span class="metode-desc">Visa, Mastercard, JCB, atau GPN</span>
+              </div>
+            </div>
+            <div class="metode-badge">
+              <svg width="22" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="3"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="instruksi-box" id="instruksi-pembayaran">
+          <div id="instruksi-qris">
+            <p>Scan kode QR di bawah melalui aplikasi m-Banking (BCA, Mandiri, BRI, BNI) atau E-Wallet (GoPay, OVO, DANA, ShopeePay).</p>
+            <div class="qris-preview">
+              <img src="assets/qris-kedaiku.png" alt="QRIS KedaiKu" class="qris-qr">
+            </div>
+          </div>
+
+          <div id="instruksi-bca" style="display: none;">
+            <h4>Nomor BCA Virtual Account</h4>
+            <p>Salin nomor VA dan lakukan transfer via BCA Mobile, KlikBCA, atau ATM BCA terdekat.</p>
+            <div class="va-preview">
+              <span class="va-num" id="va-bca-text">8277 0812 3456 7890</span>
+              <button type="button" class="btn-salin" onclick="copyVA('8277081234567890')">Salin Nomor</button>
+            </div>
+          </div>
+
+          <div id="instruksi-dana" style="display: none;">
+            <h4>Koneksi Dompet Digital DANA</h4>
+            <p>Nomor akun terdaftar: <strong>+62 812-3456-7890</strong>. Saldo akan otomatis terpotong secara aman setelah Anda menekan tombol Bayar Sekarang.</p>
+          </div>
+
+          <div id="instruksi-bank" style="display: none;">
+            <h4>Nomor Virtual Account Mandiri / BRI / BNI</h4>
+            <p>Gunakan kode pembayaran berikut pada menu Transfer Virtual Account bank Anda:</p>
+            <div class="va-preview">
+              <span class="va-num">8801 9821 7732 1099</span>
+              <button type="button" class="btn-salin" onclick="copyVA('8801982177321099')">Salin Nomor</button>
+            </div>
+          </div>
+
+          <div id="instruksi-card" style="display: none;">
+            <h4>Pembayaran Kartu Debit / Kredit</h4>
+            <p>Transaksi aman dengan enkripsi 256-bit dan 3D Secure OTP.</p>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <input type="text" placeholder="Nomor Kartu (16 digit)" maxlength="19" style="padding:10px 12px;border:1px solid #dcd9d3;border-radius:6px;font-size:12.5px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input type="text" placeholder="MM/YY" maxlength="5" style="padding:10px 12px;border:1px solid #dcd9d3;border-radius:6px;font-size:12.5px;">
+                <input type="password" placeholder="CVV" maxlength="3" style="padding:10px 12px;border:1px solid #dcd9d3;border-radius:6px;font-size:12.5px;">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="kolom-kanan">
+      <div class="ringkasan-box">
+        <h3 class="ringkasan-judul">Ringkasan Pembayaran</h3>
+
+        <div class="kupon-box">
+          <input type="text" id="input-kupon" placeholder="Masukkan kode promo (KEDAIHEMAT)" value="KEDAIHEMAT">
+          <button type="button" class="btn-kupon" id="btn-pakai-kupon">Pakai</button>
+        </div>
+
+        <div class="rincian-list">
+          <div class="rincian-baris">
+            <span>Harga Produk (<span id="ringkasan-item-count">1</span> menu)</span>
+            <strong id="ringkasan-subtotal">Rp 22.000</strong>
+          </div>
+          <div class="rincian-baris">
+            <span>Biaya Layanan Kafe</span>
+            <strong>Rp 1.000</strong>
+          </div>
+          <div class="rincian-baris is-diskon" id="baris-diskon">
+            <span>Diskon Kupon (KEDAIHEMAT)</span>
+            <strong id="nilai-diskon">-Rp 6.600</strong>
+          </div>
+          
+          <div class="rincian-divider"></div>
+
+          <div class="rincian-total">
+            <span class="total-label">Total Pembayaran</span>
+            <strong class="total-harga" id="ringkasan-total">Rp 16.400</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn-bayar" id="btn-bayar">
+          <span id="label-btn-bayar">Bayar Sekarang &bull; Rp 16.400</span>
+        </button>
+
+        <div class="security-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          Pembayaran 100% Terverifikasi &amp; Aman
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span class="brand brand--sm"><img src="assets/logo.png" alt="" width="36" height="36">KedaiKu Coffee &amp; Eatery</span>
+    <p>Suasana tenang dan kopi kurasi artisanal untuk setiap momen hari Anda.</p>
+    <small>© 2026 KedaiKu. Hak cipta dilindungi.</small>
+  </div>
+</footer>
+
+<script src="checkout.js"></script>
+</body>
+</html>

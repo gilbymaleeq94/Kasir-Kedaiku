@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KedaiKu – Akun Saya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body class="akun-page">
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="beranda.html" title="Kembali ke Beranda">
+      <img src="assets/logo.png" alt="KedaiKu" width="36" height="36">
+      <span>KedaiKu</span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="beranda.html">Menu</a>
+      <a href="reservasi.html">Reservasi</a>
+      <a href="pesanan-berhasil.html">Pesanan</a>
+      <a href="keranjang.html">Keranjang</a>
+    </nav>
+    <div class="header__right">
+      <label class="search">
+        <img src="assets/icon-search.svg" alt="">
+        <input type="search" placeholder="Cari kopi, pastry, toast..." aria-label="Cari menu">
+      </label>
+      <button class="icon-btn" aria-label="Notifikasi"><img src="assets/icon-bell.svg" alt=""></button>
+      
+      <div class="auth" id="header-auth">
+        <a href="register.html">Daftar</a><span>|</span><a href="login.html">Masuk</a>
+      </div>
+
+      <div class="profil" id="header-profile" style="display: none;">
+        <img src="assets/profile.jpg" alt="Gilby" class="avatar" id="header-avatar">
+        <span class="user-name" id="header-username">Gilby</span>
+        <div class="menu-profil" id="header-menu">
+          <div class="menu-info">
+            <strong id="menu-user-name">Gilby</strong>
+            <small>Member KedaiKu</small>
+          </div>
+          <a href="profile.html" class="menu-item"><strong>Akun Saya</strong> &rarr;</a>
+          <a href="admin.html" class="menu-item">Dasbor Admin &rarr;</a>
+          <button type="button" class="menu-item logout" id="btn-logout">Keluar (Logout)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap akun-wrap">
+
+  <div class="akun-head">
+    <h1 class="akun-title">Akun</h1>
+    <p class="akun-subtitle">Kelola akun, riwayat pesanan, dan kupon Anda.</p>
+  </div>
+
+  <div class="akun-grid">
+
+    <aside class="col-kiri">
+
+      <div class="card profil">
+        <div class="profil-top">
+          <div class="foto">
+            <img src="assets/profile.jpg" alt="Gilby" id="sidebar-avatar">
+            <button type="button" class="btn-kamera" id="btn-change-avatar" title="Ubah foto profil" aria-label="Ubah foto">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </button>
+          </div>
+          <div class="info">
+            <h2 class="nama" id="profile-name-text">Gilby</h2>
+            <p class="email" id="profile-email-text">abcdefg@gmail.com</p>
+          </div>
+        </div>
+        <button type="button" class="btn-edit" id="btn-open-edit">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+          </svg>
+          <span>Edit Profil</span>
+        </button>
+      </div>
+
+      <div class="card card-level">
+        <div class="level-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6"></circle>
+            <polygon points="12 5 12.8 6.8 14.8 7 13.3 8.4 13.7 10.4 12 9.4 10.3 10.4 10.7 8.4 9.2 7 11.2 6.8 12 5" fill="currentColor" stroke="none"></polygon>
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+          </svg>
+          <span>LEVEL 2: SILVER MEMBER</span>
+        </div>
+        <div class="level-body">
+          <div class="level-row">
+            <span class="level-label">Target Menuju Gold Member</span>
+            <strong class="level-metric" id="loyalty-progress-text">7 / 10 Transaksi</strong>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" style="width: 70%;"></div>
+          </div>
+        </div>
+        <div class="level-foot">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>Kurang 3 transaksi lagi untuk Level Gold (Nikmati Diskon 15% permanen).</span>
+        </div>
+      </div>
+
+      <div class="card card-stat">
+        <div class="stat-col">
+          <strong class="stat-val" id="stat-kupon">4</strong>
+          <span class="stat-lbl">Kupon</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-col">
+          <strong class="stat-val" id="stat-pesanan">7</strong>
+          <span class="stat-lbl">Pesanan</span>
+        </div>
+      </div>
+
+      <nav class="card card-menu" aria-label="Menu preferensi akun">
+        <ul class="menu-list">
+          <li>
+            <a href="#keuntungan-member" class="menu-item is-active" data-section="info">
+              <span class="item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Info Pribadi</span>
+              </span>
+              <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#voucher-saya" class="menu-item" data-section="voucher">
+              <span class="item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="15" x2="15.01" y2="15"></line><line x1="9" y1="15" x2="15" y2="9"></line></svg>
+                <span>Voucher</span>
+              </span>
+              <span class="item-right">
+                <span class="tag-badge tag-badge--tan">4 Siap</span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#riwayat-transaksi" class="menu-item" data-section="riwayat">
+              <span class="item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>Riwayat Pesanan</span>
+              </span>
+              <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#faq" class="menu-item" data-section="faq">
+              <span class="item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <span>Bantuan</span>
+              </span>
+              <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#notifikasi" class="menu-item" data-section="notifikasi">
+              <span class="item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                <span>Notifikasi</span>
+              </span>
+              <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </li>
+        </ul>
+        <div class="menu-divider-line"></div>
+        <button type="button" class="menu-item menu-item--logout" id="btn-logout-sidebar">
+          <span class="item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            <span>Keluar</span>
+          </span>
+        </button>
+      </nav>
+
+    </aside>
+
+    <section class="col-kanan">
+
+      <article class="card card-section" id="keuntungan-member">
+        <header class="section-head">
+          <div class="head-text">
+            <h2 class="section-title">Keuntungan Member Silver</h2>
+            <p class="section-desc">Keuntungan aktif untuk akun Anda.</p>
+          </div>
+          <a href="#" class="link-action" id="link-tiers">
+            <span>Semua Tingkatan</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+        </header>
+
+        <div class="grid-benefit">
+          <div class="benefit-box">
+            <div class="benefit-icon-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
+            </div>
+            <h3 class="benefit-title">Diskon 10% Otomatis</h3>
+            <p class="benefit-desc">Belanja minuman &amp; pastry di atas Rp 50.000.</p>
+            <div class="benefit-check">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Kasir &amp; online</span>
+            </div>
+          </div>
+
+          <div class="benefit-box">
+            <div class="benefit-icon-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 18v3h16v-3"></path><path d="M4 14V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7"></path><path d="M12 4v10"></path></svg>
+            </div>
+            <h3 class="benefit-title">Prioritas Reservasi</h3>
+            <p class="benefit-desc">Pesan meja favorit lebih awal di jam sibuk.</p>
+            <div class="benefit-check">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Bebas biaya booking</span>
+            </div>
+          </div>
+
+          <div class="benefit-box">
+            <div class="benefit-icon-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+            </div>
+            <h3 class="benefit-title">Hadiah Ulang Tahun</h3>
+            <p class="benefit-desc">Gratis kue pilihan di bulan ulang tahun Anda.</p>
+            <div class="benefit-check">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Klaim di bulan lahir</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card-section" id="voucher-saya">
+        <header class="section-head">
+          <div class="head-text">
+            <h2 class="section-title">Voucher Saya</h2>
+            <p class="section-desc">Pilih kupon untuk pesanan Anda.</p>
+          </div>
+          <a href="#" class="link-action" id="link-all-vouchers">
+            <span>Lihat Semua (4)</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+        </header>
+
+        <div class="grid-voucher">
+          <div class="kartu-voucher">
+            <div class="voucher-top">
+              <div class="voucher-teks">
+                <h3 class="voucher-judul">Potongan 30% untuk pengguna baru</h3>
+                <p class="voucher-desc">Potongan 30% hingga Rp 25.000 untuk pembelian varian Hazelnut Coffee &amp; Toast.</p>
+              </div>
+              <div class="voucher-ikon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 5h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V5z"></path>
+                  <path d="M16 8h2a2.5 2.5 0 0 1 0 5h-2"></path>
+                  <line x1="3" y1="20" x2="21" y2="20"></line>
+                </svg>
+              </div>
+            </div>
+
+            <div class="voucher-kode">
+              <span class="kode-label">KODE:</span>
+              <strong class="kode-teks">KEDAIHEMAT</strong>
+            </div>
+
+            <div class="voucher-bawah">
+              <div class="voucher-waktu">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>Berlaku s.d. 30 Nov 2026</span>
+              </div>
+              <button type="button" class="btn-pakai" onclick="handleUseVoucher('KEDAIHEMAT')">Gunakan</button>
+            </div>
+          </div>
+
+          <div class="kartu-voucher">
+            <div class="voucher-top">
+              <div class="voucher-teks">
+                <h3 class="voucher-judul">Gratis ongkir untuk semua pesanan</h3>
+                <p class="voucher-desc">Tanpa minimum belanja untuk pembelian menu antar &amp; dine-in.</p>
+              </div>
+              <div class="voucher-ikon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 5h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V5z"></path>
+                  <path d="M16 8h2a2.5 2.5 0 0 1 0 5h-2"></path>
+                  <line x1="3" y1="20" x2="21" y2="20"></line>
+                </svg>
+              </div>
+            </div>
+
+            <div class="voucher-kode">
+              <span class="kode-label">KODE:</span>
+              <strong class="kode-teks">BEBASONGKIR</strong>
+            </div>
+
+            <div class="voucher-bawah">
+              <div class="voucher-waktu">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>Berlaku s.d. 15 Des 2026</span>
+              </div>
+              <button type="button" class="btn-pakai" onclick="handleUseVoucher('BEBASONGKIR')">Gunakan</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card-section" id="notifikasi">
+        <header class="section-head">
+          <div class="head-text">
+            <h2 class="section-title">Notifikasi</h2>
+            <p class="section-desc">Atur pemberitahuan pesanan dan promo.</p>
+          </div>
+        </header>
+
+        <div class="list-notif">
+          <div class="notif-row">
+            <div class="notif-icon-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            </div>
+            <div class="notif-content">
+              <h3 class="notif-title">Pesanan Siap</h3>
+              <p class="notif-desc">Pemberitahuan saat pesanan selesai diseduh barista.</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-notif-order" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="notif-row">
+            <div class="notif-icon-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
+            </div>
+            <div class="notif-content">
+              <h3 class="notif-title">Promo &amp; Menu Baru</h3>
+              <p class="notif-desc">Info diskon mingguan dan varian menu kopi baru.</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-notif-promo" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+  </div>
+</main>
+
+<div class="modal-backdrop" id="edit-modal-backdrop" style="display: none;">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 class="modal-title">Edit Profil</h3>
+      <button type="button" class="btn-close-modal" id="btn-close-edit" aria-label="Tutup modal">&times;</button>
+    </div>
+    <form id="form-edit-profil">
+      <div class="form-group">
+        <label for="input-edit-name">Nama Lengkap</label>
+        <input type="text" id="input-edit-name" required value="Gilby">
+      </div>
+      <div class="form-group">
+        <label for="input-edit-email">Email</label>
+        <input type="email" id="input-edit-email" required value="abcdefg@gmail.com">
+      </div>
+      <div class="form-group">
+        <label for="input-edit-phone">Nomor Telepon</label>
+        <input type="tel" id="input-edit-phone" required value="+62 812-3456-7890">
+      </div>
+      <div class="modal-buttons">
+        <button type="button" class="btn-cancel" id="btn-cancel-edit">Batal</button>
+        <button type="submit" class="btn-save">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast-message" role="status" aria-live="polite"></div>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span class="brand brand--sm">
+      <img src="assets/logo.png" alt="" width="36" height="36">
+      KedaiKu Coffee &amp; Eatery
+    </span>
+    <p>Suasana tenang dan kopi kurasi untuk setiap harimu.</p>
+    <small>© 2026 KedaiKu. Hak cipta dilindungi.</small>
+  </div>
+</footer>
+
+<script src="profile.js"></script>
+</body>
+</html>

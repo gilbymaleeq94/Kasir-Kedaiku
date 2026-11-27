@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KedaiKu – Status Pesanan &amp; Tiket Antrean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pesanan-berhasil.css">
+</head>
+<body class="antrean-page">
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="beranda.html" title="Kembali ke Beranda">
+      <img src="assets/logo.png" alt="KedaiKu" width="36" height="36">
+      <span>KedaiKu</span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="beranda.html">Menu</a>
+      <a href="reservasi.html">Reservasi</a>
+      <a href="pesanan-berhasil.html" aria-current="page" class="nav-active">Pesanan</a>
+      <a href="keranjang.html">Keranjang</a>
+    </nav>
+    <div class="header__right">
+      <label class="search">
+        <img src="assets/icon-search.svg" alt="">
+        <input type="search" placeholder="Cari kopi, pastry, toast..." aria-label="Cari menu">
+      </label>
+      <button class="icon-btn" aria-label="Notifikasi"><img src="assets/icon-bell.svg" alt=""></button>
+      
+      <div class="auth" id="header-auth">
+        <a href="register.html">Daftar</a><span>|</span><a href="login.html">Masuk</a>
+      </div>
+
+      <div class="profil" id="header-profile" style="display: none;">
+        <img src="assets/profile.jpg" alt="Gilby" class="avatar" id="header-avatar">
+        <span class="user-name" id="header-username">Gilby</span>
+        <div class="menu-profil" id="header-menu">
+          <div class="menu-info">
+            <strong id="menu-user-name">Gilby</strong>
+            <small>Member KedaiKu</small>
+          </div>
+          <a href="profile.html" class="menu-item"><strong>Akun Saya</strong> &rarr;</a>
+          <a href="admin.html" class="menu-item">Dasbor Admin &rarr;</a>
+          <button type="button" class="menu-item logout" id="btn-logout">Keluar (Logout)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="antrean-main">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="beranda.html">Beranda</a>
+    <span>&rsaquo;</span>
+    <a href="checkout.html">Checkout</a>
+    <span>&rsaquo;</span>
+    <strong>Status Pesanan &amp; Tiket Antrean</strong>
+  </nav>
+
+  <div class="banner-sukses">
+    <div class="banner-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#15803d">
+        <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+      </svg>
+    </div>
+    <div class="banner-teks">
+      <strong>Pesanan Berhasil Dikonfirmasi!</strong>
+      <p>Sistem telah meneruskan pesanan Anda ke mesin kasir &amp; display barista.</p>
+    </div>
+  </div>
+
+  <div class="antrean-grid">
+
+    <div class="tiket-kolom">
+      <div class="tiket-card">
+        <span class="tiket-label">NOMOR ANTREAN ANDA</span>
+        <h1 class="tiket-nomor" id="tiket-nomor-antrean">#A-24</h1>
+        
+        <div class="tiket-slot">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="tiket-slot-waktu">Slot: 10:15 - 10:30 WIB</span>
+        </div>
+
+        <div class="tiket-qr-box">
+          <div class="qr-canvas">
+            <img src="assets/qr-antrean.png" alt="QR Code Antrean">
+          </div>
+          <span class="tiket-trx" id="tiket-trx-id"></span>
+        </div>
+
+        <p class="tiket-note">Tunjukkan kode ini ke barista saat mengambil pesanan di bar pickup outlet.</p>
+
+        <div class="tiket-actions">
+          <a href="beranda.html" class="btn-beranda">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            Kembali ke Beranda Menu
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-kolom">
+
+      <div class="status-card">
+        <div class="status-head">
+          <h2>Status Pengerjaan</h2>
+          <span class="status-estimasi">Estimasi Total: 10 Menit</span>
+        </div>
+
+        <div class="timeline-list">
+          <div class="timeline-step is-done">
+            <div class="step-marker">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="step-content">
+              <div class="step-title">
+                <strong>Pesanan Diterima</strong>
+              </div>
+              <span class="step-sub" id="step-time-diterima">10:02 WIB &bull; Diverifikasi kasir otomatis</span>
+            </div>
+          </div>
+
+          <div class="timeline-step is-active">
+            <div class="step-marker">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+              </svg>
+            </div>
+            <div class="step-content">
+              <div class="step-title">
+                <strong>Sedang Disiapkan Barista</strong>
+              </div>
+              <span class="step-sub">Estimasi pengerjaan ~8 menit tersisa</span>
+            </div>
+          </div>
+
+          <div class="timeline-step is-pending">
+            <div class="step-marker">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <div class="step-content">
+              <div class="step-title">
+                <strong>Siap Diambil di Bar Pickup</strong>
+              </div>
+              <span class="step-sub">Panggilan layar nomor <span class="step-antrean-ref">#A-24</span></span>
+            </div>
+          </div>
+
+          <div class="timeline-step is-pending">
+            <div class="step-marker">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="step-content">
+              <div class="step-title">
+                <strong>Selesai</strong>
+              </div>
+              <span class="step-sub">Pesanan diserahkan ke pelanggan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bantuan-footer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Butuh bantuan? Hubungi Staff Outlet</span>
+        </div>
+      </div>
+
+      <div class="rincian-card">
+        <h3 class="rincian-judul">Rincian Pembayaran</h3>
+        <div class="rincian-row">
+          <span class="rincian-lbl">Menu Dipesan:</span>
+          <strong class="rincian-val" id="rincian-menu-nama">Kopi Susu Aren Spesial (1x)</strong>
+        </div>
+        <div class="rincian-row">
+          <span class="rincian-lbl">Opsi Penyajian:</span>
+          <strong class="rincian-val" id="rincian-opsi">Dine-in (Meja 02)</strong>
+        </div>
+        <div class="rincian-row">
+          <span class="rincian-lbl">Metode Bayar:</span>
+          <strong class="rincian-val" id="rincian-metode">QRIS Instant (Lunas)</strong>
+        </div>
+        <div class="rincian-row rincian-row--total">
+          <span class="rincian-lbl">Total Dibayar:</span>
+          <strong class="rincian-total-val" id="rincian-total">Rp 16.400</strong>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span class="brand brand--sm"><img src="assets/logo.png" alt="" width="36" height="36">KedaiKu Coffee &amp; Eatery</span>
+    <p>Suasana tenang dan kopi kurasi artisanal untuk setiap momen hari Anda.</p>
+    <small>&copy; 2026 KedaiKu. Hak cipta dilindungi.</small>
+  </div>
+</footer>
+
+<script src="pesanan-berhasil.js"></script>
+</body>
+</html>
