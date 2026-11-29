@@ -7,44 +7,44 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../beranda/beranda.css">
   <link rel="stylesheet" href="keranjang.css">
 </head>
 <body class="keranjang-page">
 
 <header class="header">
   <div class="wrap header__in">
-    <a class="brand" href="beranda.html" title="Kembali ke Beranda">
-      <img src="assets/logo.png" alt="KedaiKu" width="36" height="36">
+    <a class="brand" href="../beranda/beranda.html" title="Kembali ke Beranda">
+      <img src="../assets/logo.png" alt="KedaiKu" width="36" height="36">
       <span>KedaiKu</span>
     </a>
     <nav class="nav" aria-label="Navigasi utama">
-      <a href="beranda.html">Menu</a>
-      <a href="reservasi.html">Reservasi</a>
-      <a href="pesanan-berhasil.html">Pesanan</a>
+      <a href="../beranda/beranda.html">Menu</a>
+      <a href="../reservasi/reservasi.html">Reservasi</a>
+      <a href="../pesanan-berhasil/pesanan-berhasil.html">Pesanan</a>
       <a href="keranjang.html" aria-current="page">Keranjang</a>
     </nav>
     <div class="header__right">
       <label class="search">
-        <img src="assets/icon-search.svg" alt="">
+        <img src="../assets/icon-search.svg" alt="">
         <input type="search" placeholder="Cari kopi, pastry, toast..." aria-label="Cari menu">
       </label>
-      <button class="icon-btn" aria-label="Notifikasi"><img src="assets/icon-bell.svg" alt=""></button>
+      <button class="icon-btn" aria-label="Notifikasi"><img src="../assets/icon-bell.svg" alt=""></button>
       
       <div class="auth" id="header-auth">
-        <a href="register.html">Daftar</a><span>|</span><a href="login.html">Masuk</a>
+        <a href="../register/register.html">Daftar</a><span>|</span><a href="../login/login.html">Masuk</a>
       </div>
 
       <div class="profil" id="header-profile" style="display: none;">
-        <img src="assets/profile.jpg" alt="Gilby" class="avatar" id="header-avatar">
+        <img src="../assets/profile.jpg" alt="Gilby" class="avatar" id="header-avatar">
         <span class="user-name" id="header-username">Gilby</span>
         <div class="menu-profil" id="header-menu">
           <div class="menu-info">
             <strong id="menu-user-name">Gilby</strong>
             <small>Member KedaiKu</small>
           </div>
-          <a href="profile.html" class="menu-item"><strong>Akun Saya</strong> &rarr;</a>
-          <a href="admin.html" class="menu-item">Dasbor Admin &rarr;</a>
+          <a href="../profile/profile.html" class="menu-item"><strong>Akun Saya</strong> &rarr;</a>
+          <a href="../admin/admin.html" class="menu-item">Dasbor Admin &rarr;</a>
           <button type="button" class="menu-item logout" id="btn-logout">Keluar (Logout)</button>
         </div>
       </div>
@@ -55,7 +55,7 @@
 <main class="keranjang-wrap">
 
   <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="beranda.html">Beranda</a>
+    <a href="../beranda/beranda.html">Beranda</a>
     <span>&rsaquo;</span>
     <strong>Keranjang Belanja</strong>
   </nav>
@@ -91,7 +91,7 @@
           <strong>Ingin menambah menu lainnya?</strong>
           <p>Temukan pastry hangat, camilan renyah, atau varian kopi racikan baru.</p>
         </div>
-        <a href="beranda.html" class="btn-tambah-menu">+ Tambah Menu</a>
+        <a href="../beranda/beranda.html" class="btn-tambah-menu">+ Tambah Menu</a>
       </div>
 
       <div class="keranjang-box kupon-box">
@@ -116,7 +116,7 @@
         </div>
         <h2>Keranjang Belanja Masih Kosong</h2>
         <p>Anda belum menambahkan kopi atau menu lezat lainnya ke dalam keranjang.</p>
-        <a href="beranda.html" class="btn-belanja">Lihat Menu Sekarang</a>
+        <a href="../beranda/beranda.html" class="btn-belanja">Lihat Menu Sekarang</a>
       </div>
 
     </div>

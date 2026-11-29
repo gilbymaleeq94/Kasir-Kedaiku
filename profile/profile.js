@@ -148,14 +148,14 @@ if (tombolKeluarBilahSisi) {
   tombolKeluarBilahSisi.addEventListener('click', () => {
     sessionStorage.removeItem('kedaiku_user');
     localStorage.removeItem('kedaiku_user');
-    window.location.href = 'beranda.html';
+    window.location.href = '../beranda/beranda.html';
   });
 }
 
 const tombolUbahAvatar = document.getElementById('btn-change-avatar');
 if (tombolUbahAvatar) {
   tombolUbahAvatar.addEventListener('click', () => {
-    tampilkanNotifikasi('Foto profil menggunakan aset resmi Gilby (assets/profile.jpg)');
+    tampilkanNotifikasi('Foto profil menggunakan aset resmi Gilby (../assets/profile.jpg)');
   });
 }
 
@@ -203,7 +203,7 @@ if (tombolKeluar) {
   tombolKeluar.addEventListener('click', () => {
     sessionStorage.removeItem('kedaiku_user');
     localStorage.removeItem('kedaiku_user');
-    window.location.href = 'beranda.html';
+    window.location.href = '../beranda/beranda.html';
   });
 }
 

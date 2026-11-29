@@ -7,44 +7,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="detail-produk.css">
+<link rel="stylesheet" href="../beranda/beranda.css">
+<link rel="stylesheet" href="detail.css">
 </head>
 <body class="detail-page">
 
 <header class="header">
   <div class="wrap header__in">
-    <a class="brand" href="beranda.html" title="Kembali ke Beranda">
-      <img src="assets/logo.png" alt="KedaiKu" width="36" height="36">
+    <a class="brand" href="../beranda/beranda.html" title="Kembali ke Beranda">
+      <img src="../assets/logo.png" alt="KedaiKu" width="36" height="36">
       <span>KedaiKu</span>
     </a>
     <nav class="nav" aria-label="Navigasi utama">
-      <a href="beranda.html">Menu</a>
-      <a href="reservasi.html">Reservasi</a>
-      <a href="pesanan-berhasil.html">Pesanan</a>
-      <a href="keranjang.html">Keranjang</a>
+      <a href="../beranda/beranda.html">Menu</a>
+      <a href="../reservasi/reservasi.html">Reservasi</a>
+      <a href="../pesanan-berhasil/pesanan-berhasil.html">Pesanan</a>
+      <a href="../keranjang/keranjang.html">Keranjang</a>
     </nav>
     <div class="header__right">
       <label class="search">
-        <img src="assets/icon-search.svg" alt="">
+        <img src="../assets/icon-search.svg" alt="">
         <input type="search" placeholder="Cari kopi, pastry, toast..." aria-label="Cari menu">
       </label>
-      <button class="icon-btn" aria-label="Notifikasi"><img src="assets/icon-bell.svg" alt=""></button>
+      <button class="icon-btn" aria-label="Notifikasi"><img src="../assets/icon-bell.svg" alt=""></button>
       
       <div class="auth" id="header-auth">
-        <a href="register.html">Daftar</a><span>|</span><a href="login.html">Masuk</a>
+        <a href="../register/register.html">Daftar</a><span>|</span><a href="../login/login.html">Masuk</a>
       </div>
 
       <div class="profil" id="header-profile" style="display: none;">
-        <img src="assets/profile.jpg" alt="Gilby" class="avatar" id="header-avatar">
+        <img src="../assets/profile.jpg" alt="Gilby" class="avatar" id="header-avatar">
         <span class="user-name" id="header-username">Gilby</span>
         <div class="menu-profil" id="header-menu">
           <div class="menu-info">
             <strong id="menu-user-name">Gilby</strong>
             <small>Member KedaiKu</small>
           </div>
-          <a href="profile.html" class="menu-item"><strong>Akun Saya</strong> &rarr;</a>
-          <a href="admin.html" class="menu-item">Dasbor Admin &rarr;</a>
+          <a href="../profile/profile.html" class="menu-item"><strong>Akun Saya</strong> &rarr;</a>
+          <a href="../admin/admin.html" class="menu-item">Dasbor Admin &rarr;</a>
           <button type="button" class="menu-item logout" id="btn-logout">Keluar (Logout)</button>
         </div>
       </div>
@@ -54,7 +54,7 @@
 
 <main class="detail">
   <div class="back-box">
-    <a href="beranda.html" class="btn-back" title="Kembali ke Menu Utama">
+    <a href="../beranda/beranda.html" class="btn-back" title="Kembali ke Menu Utama">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <line x1="19" y1="12" x2="5" y2="12"></line>
         <polyline points="12 19 5 12 12 5"></polyline>
@@ -67,7 +67,7 @@
     
     <div class="col-foto">
       <div class="foto-utama">
-        <img id="foto-utama" src="assets/card-1.png" alt="Foto Produk KedaiKu">
+        <img id="foto-utama" src="../assets/card-1.png" alt="Foto Produk KedaiKu">
       </div>
       <div class="badges">
         <div class="badge-item">
@@ -97,11 +97,11 @@
         </div>
         <div class="opsi-list" id="pilihan-ukuran">
           <button type="button" class="opsi-btn is-active" data-group="size" data-val="0" data-label="Regular (350ml)">
-            <img src="assets/card-1.png" alt="" class="opsi-thumb">
+            <img src="../assets/card-1.png" alt="" class="opsi-thumb">
             <span>Regular (350ml)</span>
           </button>
           <button type="button" class="opsi-btn" data-group="size" data-val="6000" data-label="Large (500ml)">
-            <img src="assets/hero.png" alt="" class="opsi-thumb">
+            <img src="../assets/hero.png" alt="" class="opsi-thumb">
             <span>Large (500ml) <em>+Rp 6.000</em></span>
           </button>
         </div>
@@ -179,7 +179,7 @@
         <h3 class="judul-pesan">Atur jumlah dan catatan</h3>
 
         <div class="ringkasan">
-          <img id="mini-img" src="assets/card-1.png" alt="" class="ringkasan-img">
+          <img id="mini-img" src="../assets/card-1.png" alt="" class="ringkasan-img">
           <div class="ringkasan-info">
             <span class="ringkasan-nama" id="mini-nama">Kopi Susu Aren Spesial</span>
             <span class="ringkasan-varian" id="mini-varian">Regular • Normal • Fresh Milk</span>
@@ -233,8 +233,8 @@
 
 <footer class="footer">
   <div class="wrap footer__in">
-    <span class="brand brand--sm"><img src="assets/logo.png" alt="" width="36" height="36">KedaiKu Coffee &amp; Eatery</span>
-    <p>Suasana tenang dan kopi kurasi artisanal untuk setiap momen hari Anda. <a href="admin.html" class="btn btn--xs btn--light" style="display:inline-flex;align-items:center;margin-left:8px;vertical-align:middle;text-decoration:none;">Dasbor Admin &rarr;</a></p>
+    <span class="brand brand--sm"><img src="../assets/logo.png" alt="" width="36" height="36">KedaiKu Coffee &amp; Eatery</span>
+    <p>Suasana tenang dan kopi kurasi artisanal untuk setiap momen hari Anda. <a href="../admin/admin.html" class="btn btn--xs btn--light" style="display:inline-flex;align-items:center;margin-left:8px;vertical-align:middle;text-decoration:none;">Dasbor Admin &rarr;</a></p>
     <small>© 2026 KedaiKu. Hak cipta dilindungi.</small>
   </div>
 </footer>

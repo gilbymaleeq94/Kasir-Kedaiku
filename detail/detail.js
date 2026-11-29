@@ -6,7 +6,7 @@ const DATA_PRODUK = {
     name: 'Kopi Susu Aren Spesial',
     category: 'Espresso Base',
     price: 22000,
-    img: 'assets/card-1.png',
+    img: '../assets/card-1.png',
     desc: 'Espresso ganda premium dipadukan dengan susu sapi murni pilihan dan manis khas gula aren organik nusantara yang lembut. Diracik langsung oleh barista KedaiKu untuk kenikmatan optimal di setiap tegukan.'
   },
   'caramel-macchiato': {
@@ -14,7 +14,7 @@ const DATA_PRODUK = {
     name: 'Caramel Macchiato',
     category: 'Espresso Base',
     price: 28000,
-    img: 'assets/caramel.jpg',
+    img: '../assets/caramel.jpg',
     desc: 'Krim lembut, sirup karamel bakar dengan sentuhan vanilla madu dan shot espresso bold. Perpaduan manis gurih dan aroma karamel yang memikat di setiap seruputan.'
   },
   'hazelnut-iced-coffee': {
@@ -22,7 +22,7 @@ const DATA_PRODUK = {
     name: 'Hazelnut Iced Coffee',
     category: 'Espresso Base',
     price: 26000,
-    img: 'assets/hazelnut-iced-coffee.jpg',
+    img: '../assets/hazelnut-iced-coffee.jpg',
     desc: 'Perpaduan espresso ganda dengan sirup hazelnut premium, susu segar creamy, dan es kristal dingin. Memberikan sensasi nutty yang harum dan menyegarkan di setiap tegukan.'
   },
   'v60-gayo': {
@@ -30,7 +30,7 @@ const DATA_PRODUK = {
     name: 'Hazelnut Iced Coffee',
     category: 'Espresso Base',
     price: 26000,
-    img: 'assets/hazelnut-iced-coffee.jpg',
+    img: '../assets/hazelnut-iced-coffee.jpg',
     desc: 'Perpaduan espresso ganda dengan sirup hazelnut premium, susu segar creamy, dan es kristal dingin. Memberikan sensasi nutty yang harum dan menyegarkan di setiap tegukan.'
   },
   'choco-croissant': {
@@ -38,7 +38,7 @@ const DATA_PRODUK = {
     name: 'Choco Croissant',
     category: 'Pastry & Toast',
     price: 25000,
-    img: 'assets/card-3.png',
+    img: '../assets/card-3.png',
     desc: 'Pastry renyah berlapis dengan isian dark chocolate couverture premium dan taburan almond panggang renyah. Selalu dihangatkan sebelum disajikan agar cokelatnya lumer.'
   },
   'matcha-oat-latte': {
@@ -46,7 +46,7 @@ const DATA_PRODUK = {
     name: 'Matcha Oat Latte',
     category: 'Non-Coffee',
     price: 32000,
-    img: 'assets/card-4.png',
+    img: '../assets/card-4.png',
     desc: 'Matcha murni Uji Jepang berkualitas tinggi dipadukan dengan susu gandum (oat milk) lembut, diseduh secara seksama dengan buih microfoam halus. Memberikan kesegaran alami.'
   },
   'toast-beef-truffle': {
@@ -54,7 +54,7 @@ const DATA_PRODUK = {
     name: 'Toast Beef Truffle',
     category: 'Pastry & Toast',
     price: 35000,
-    img: 'assets/card-5.png',
+    img: '../assets/card-5.png',
     desc: 'Roti brioche panggang mentega tebal dengan sliced beef asap lembut, lelehan keju mozarella & cheddar, serta sentuhan aroma minyak truffle asli. Gurih dan mengenyangkan.'
   }
 };
@@ -287,7 +287,7 @@ if (tombolBeliLangsung) {
       subtotal: hargaSatuan * jumlahPorsi
     };
     sessionStorage.setItem('kedaiku_checkout_item', JSON.stringify(itemCheckout));
-    window.location.href = 'checkout.html';
+    window.location.href = '../checkout/checkout.html';
   });
 }
 
@@ -320,7 +320,7 @@ const elemenProfilHeader = document.getElementById('header-profile');
 if (elemenProfilHeader) {
   elemenProfilHeader.addEventListener('click', (peristiwa) => {
     if (peristiwa.target.closest('#btn-logout') || peristiwa.target.closest('a')) return;
-    window.location.href = 'profile.html';
+    window.location.href = '../profile/profile.html';
   });
 }
 

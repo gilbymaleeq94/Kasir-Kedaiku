@@ -401,7 +401,7 @@ if (tombolKeluar) {
   tombolKeluar.addEventListener('click', () => {
     sessionStorage.removeItem('kedaiku_user');
     localStorage.removeItem('kedaiku_user');
-    window.location.href = 'beranda.html';
+    window.location.href = '../beranda/beranda.html';
   });
 }
 

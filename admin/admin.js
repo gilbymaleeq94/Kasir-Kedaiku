@@ -127,7 +127,7 @@ function kirimMenuBaru() {
     const kartu = document.createElement('div');
     kartu.className = 'menu-admin-card';
     kartu.innerHTML = `
-      <img class="menu-admin-card__img" src="assets/hero.png" alt="${nama}">
+      <img class="menu-admin-card__img" src="../assets/hero.png" alt="${nama}">
       <div class="menu-admin-card__body">
         <span class="menu-admin-card__category">${kategori}</span>
         <h4 class="menu-admin-card__title">${nama}</h4>

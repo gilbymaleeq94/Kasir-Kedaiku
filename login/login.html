@@ -15,8 +15,8 @@
   <div class="login-card">
     
     <aside class="login-hero">
-      <a href="beranda.html" class="login-hero__brand" title="Kembali ke Beranda KedaiKu">
-        <img src="assets/logo.png" alt="KedaiKu" width="36" height="36">
+      <a href="../beranda/beranda.html" class="login-hero__brand" title="Kembali ke Beranda KedaiKu">
+        <img src="../assets/logo.png" alt="KedaiKu" width="36" height="36">
         <span>KedaiKu</span>
       </a>
 
@@ -31,7 +31,7 @@
       </div>
 
       <div class="login-hero__foot">
-        <a href="beranda.html" class="login-hero__back">
+        <a href="../beranda/beranda.html" class="login-hero__back">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
@@ -246,7 +246,7 @@
     sessionStorage.setItem('kedaiku_user', userData);
     localStorage.setItem('kedaiku_user', userData);
     setTimeout(() => {
-      window.location.href = 'beranda.html';
+      window.location.href = '../beranda/beranda.html';
     }, 800);
   });
 
@@ -284,15 +284,15 @@
       authAlert.textContent = 'Berhasil masuk! Mengalihkan ke menu...';
       setTimeout(() => {
         if (email.toLowerCase().includes('admin')) {
-          window.location.href = 'admin.html';
+          window.location.href = '../admin/admin.html';
         } else {
-          window.location.href = 'beranda.html';
+          window.location.href = '../beranda/beranda.html';
         }
       }, 700);
     } else {
       authAlert.textContent = 'Akun berhasil dibuat! Mengalihkan...';
       setTimeout(() => {
-        window.location.href = 'beranda.html';
+        window.location.href = '../beranda/beranda.html';
       }, 700);
     }
   });

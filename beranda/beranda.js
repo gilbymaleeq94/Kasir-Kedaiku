@@ -1,7 +1,7 @@
 document.querySelectorAll('.card').forEach(kartu => {
   kartu.addEventListener('click', () => {
     const idProduk = kartu.dataset.id || 'kopi-susu-aren';
-    window.location.href = `detail.html?id=${encodeURIComponent(idProduk)}`;
+    window.location.href = `../detail/detail.html?id=${encodeURIComponent(idProduk)}`;
   });
 });
 
@@ -43,7 +43,7 @@ const elemenProfilHeader = document.getElementById('header-profile');
 if (elemenProfilHeader) {
   elemenProfilHeader.addEventListener('click', (peristiwa) => {
     if (peristiwa.target.closest('#btn-logout')) return;
-    window.location.href = 'profile.html';
+    window.location.href = '../profile/profile.html';
   });
 }
 

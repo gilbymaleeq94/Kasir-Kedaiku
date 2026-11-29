@@ -2,7 +2,7 @@ const formatRupiah = (angka) => 'Rp ' + Math.round(angka).toLocaleString('id-ID'
 
 let statePesanan = {
   nama: 'Kopi Susu Aren Spesial',
-  foto: 'assets/card-1.png',
+  foto: '../assets/card-1.png',
   varian: 'Large (16 oz), Normal Sugar, Susu Gandum (Oat Milk)',
   catatan: '',
   jumlah: 1,
@@ -42,13 +42,20 @@ try {
   }
 } catch (kesalahan) {}
 
+function rapikanPathFoto(path) {
+  if (!path) return '../assets/card-1.png';
+  if (path === 'caramel.jpg') return '../assets/caramel.jpg';
+  if (path.startsWith('assets/')) return '../' + path;
+  return path;
+}
+
 function tampilkanProdukCheckout() {
   const kontainerDaftar = document.getElementById('checkout-items-list');
 
   if (kontainerDaftar && daftarPesananCheckout.length > 1) {
     kontainerDaftar.innerHTML = daftarPesananCheckout.map(item => {
       const namaProduk = item.nama || item.name;
-      const fotoProduk = item.foto || item.img || 'assets/card-1.png';
+      const fotoProduk = rapikanPathFoto(item.foto || item.img);
       const jumlahItem = item.jumlah || item.qty || 1;
       const hargaSatuan = item.harga || item.price || 0;
       const teksVarian = [
@@ -82,7 +89,7 @@ function tampilkanProdukCheckout() {
     const elemenSubtotal = document.getElementById('checkout-subtotal');
 
     if (elemenNama) elemenNama.textContent = statePesanan.nama;
-    if (elemenFoto && statePesanan.foto) elemenFoto.src = statePesanan.foto;
+    if (elemenFoto && statePesanan.foto) elemenFoto.src = rapikanPathFoto(statePesanan.foto);
     if (elemenVarian) elemenVarian.textContent = 'Varian: ' + statePesanan.varian;
     if (elemenCatatan) {
       elemenCatatan.textContent = statePesanan.catatan ? 'Catatan: ' + statePesanan.catatan : '';
@@ -242,7 +249,7 @@ if (tombolBayar) {
     } catch (kesalahan) {}
 
     setTimeout(() => {
-      window.location.href = 'pesanan-berhasil.html';
+      window.location.href = '../pesanan-berhasil/pesanan-berhasil.html';
     }, 600);
   });
 }
@@ -291,7 +298,7 @@ if (tombolKeluar) {
   tombolKeluar.addEventListener('click', () => {
     sessionStorage.removeItem('kedaiku_user');
     localStorage.removeItem('kedaiku_user');
-    window.location.href = 'beranda.html';
+    window.location.href = '../beranda/beranda.html';
   });
 }
 

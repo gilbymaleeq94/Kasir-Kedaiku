@@ -739,18 +739,18 @@ legend b,
   position: absolute;
   top: 14px;
   right: 14px;
-  background-image: url(assets/icon-circle.svg);
+  background-image: url(../assets/icon-circle.svg);
 }
 input:checked + .mark--check {
-  background-image: url(assets/icon-check.svg);
+  background-image: url(../assets/icon-check.svg);
 }
 .mark--radio {
   width: 16.7px;
   height: 16.7px;
-  background-image: url(assets/icon-radio-off.svg);
+  background-image: url(../assets/icon-radio-off.svg);
 }
 input:checked + .mark--radio {
-  background-image: url(assets/icon-radio-on.svg);
+  background-image: url(../assets/icon-radio-on.svg);
 }
 .notehead {
   margin-bottom: 4px;

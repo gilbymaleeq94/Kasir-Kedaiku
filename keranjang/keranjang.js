@@ -5,8 +5,8 @@ const DAFTAR_ITEM_BAWAAN = [
     name: 'Kopi Susu Aren Spesial',
     harga: 28000,
     price: 28000,
-    foto: 'assets/card-1.png',
-    img: 'assets/card-1.png',
+    foto: '../assets/card-1.png',
+    img: '../assets/card-1.png',
     jumlah: 1,
     qty: 1,
     ukuran: 'Large (500ml)',
@@ -26,8 +26,8 @@ const DAFTAR_ITEM_BAWAAN = [
     name: 'Hazelnut Iced Coffee',
     harga: 26000,
     price: 26000,
-    foto: 'assets/hazelnut-iced-coffee.jpg',
-    img: 'assets/hazelnut-iced-coffee.jpg',
+    foto: '../assets/hazelnut-iced-coffee.jpg',
+    img: '../assets/hazelnut-iced-coffee.jpg',
     jumlah: 1,
     qty: 1,
     ukuran: 'Regular (350ml)',
@@ -119,7 +119,8 @@ function tampilkanKeranjang() {
     elemenItem.className = 'keranjang-item' + (apakahDipilih ? '' : ' is-dimmed');
 
     const namaProduk = item.nama || item.name;
-    const fotoProduk = item.foto || item.img || 'assets/card-1.png';
+    const fotoMentah = item.foto || item.img || '../assets/card-1.png';
+    const fotoProduk = fotoMentah === 'caramel.jpg' ? '../assets/caramel.jpg' : (fotoMentah.startsWith('assets/') ? '../' + fotoMentah : fotoMentah);
     const hargaSatuan = item.harga || item.price || 0;
     const jumlahItem = item.jumlah || item.qty || 1;
     const catatanItem = item.catatan || item.note;
@@ -381,7 +382,7 @@ if (tombolCheckout) {
 
     sessionStorage.setItem('kedaiku_checkout_item', JSON.stringify(dataCheckout));
     sessionStorage.setItem('kedaiku_checkout_cart', JSON.stringify(itemTerpilih));
-    window.location.href = 'checkout.html';
+    window.location.href = '../checkout/checkout.html';
   });
 }
 
